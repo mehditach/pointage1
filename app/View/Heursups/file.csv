@@ -1,0 +1,1110 @@
+Dossier;Désignation;Type;prix pièces;Main d’œuvre;Produit peinture
+26453H6;Porte ;Changement;1100;600;
+26453H6;Produits peinture;Produit peinture;500;;
+;;;;;
+26435A55;Aile  ARV;Reparation;;900;
+26435A55;Parchoc AR;Reparation;;600;
+26435A55;Feu AR G;Changement;700;;
+26435A55;Support;Changement;15;;
+26435A55;Produit peinture;Produit peinture;;;600
+;;;;;
+26302A11;Capot AV;Reparation;;400;
+26302A11;Aile AV G;Changement;500;300;
+26302A11;Optique AV G;Changement;400;;
+26302A11;Part choc AV;Reparation;;150;
+26302A11;Par bou;Reparation;;150;
+26302A11;Produit peinture;Produit peinture;;;500
+;;;;;
+26135B8;Capot;Reparation;;600;
+26135B8;pare choc;changement;1000;;
+26135B8;Masque;Reparation;;400;
+26135B8;Produit peinture;Produit peinture;;;500
+;;;;;
+56163A72;0;0;0;0;0
+;;;;;
+56516B8;Capot AV;changement;1500;500;
+56516B8;Par choc;Reparation;800;;
+56516B8;Optique AVD;Reparation;500;;
+56516B8;Calendre AV;Reparation;600;100;
+56516B8;Masque AV;Reparation;900;1000;
+56516B8;Produit peinture;Produit peinture;;;700
+;;;;;
+56602A20;Par choc;Reparation;;400;
+56602A20;Aile;Reparation;;400;
+56602A20;Porte;Reparation;;500;
+56602A20;Produit peinture;Produit peinture;;;500
+;;;;;
+56728A11;0;0;0;0;0
+;;;;;
+68609B40;Port ARG;changement;1800;500;
+68609B40;Aile ARG;changement;2500;900;
+68609B40;Porte ARG;changement;1800;500;
+68609B40;Aile ARD;Reparation;;1000;
+68609B40;Par choc ARG;changement;200;;
+68609B40;Bas de caisse;Reparation;;500;
+68609B40;Mecanisme de vitre;changement;600;;
+68609B40;Mecanisme de vitre;changement;600;;
+68609B40;Produit peinture;Produit peinture;;;1200
+;;;;;
+24014A11;Capot AV;Changement;1200;500;
+24014A11;Aile AVG;Changement;500;;
+24014A11;Optique AVG;Changement;600;;
+24014A11;par choc AV;Reparation;;600;
+24014A11;Produit peinture;Produit peinture;;;600
+;;;;;
+23603B40;Male AR;Reparation;;900;
+23603B40;Par choc AR;Changement;1200;500;
+23603B40;Produit peinture;Produit peinture;;;700
+;;;;;
+10921E6;Parchoc AV;Reparation;;900;
+10921E6;Optique AVD;Changement;6000;;
+10921E6;Grille;Changement;300;;
+10921E6;Produit peinture;Produit peinture;;;600
+;;;;;
+11848A9;Porte ARG;Reparation;;700;
+11848A9;Parchoc AR;Reparation;;400;
+11848A9;Feu ARG;Changement;300;;
+11848A9;Produit peinture;Produit peinture;;;400
+;;;;;
+12718A24;Male AR;Changement;4500;700;
+12718A24;Parchoc AR;Changement;1000;200;
+12718A24;Planché AR;Reparation;;1000;
+12718A24;Jupe AR;Reparation;;700;
+12718A24;Produit peinture;Produit peinture;;;800
+;;;;;
+13988B40;Porte ARG;Changement;2000;600;
+13988B40;Porte ARD;Changement;2000;600;
+13988B40;Vitre ARG;Changement;300;;
+13988B40;Parchoc AR;Changement;1200;400;
+13988B40;Planché AR;Reparation;;800;
+13988B40;Jupe AR;Reparation;;600;
+13988B40;Feu ARG;Changement;300;;
+13988B40;Coller ARG;Changement;150;;
+13988B40;Produit peinture;Produit peinture;;;800
+;;;;;
+131137E1;CAMERA;Changement;8766;500;
+;;;;;
+13827D8;Porte ARG;Changement;3500;1000;
+13827D8;Produit peinture;Produit peinture;;;700
+;;;;;
+14810B59;Mal AR;Changement;7400;1200;
+14810B59;Colle AR;Changement;300;;
+14810B59;Produit peinture;Produit peinture;;;500
+;;;;;
+152750A61;Capot AV;Reparation;;400;
+152750A61;Aile AVG;Reparation;;300;
+152750A61;Optique AVG;Changement;400;;
+152750A61;Signial AVG;Changement;100;;
+152750A61;Parchoc AV;Changement;600;400;
+152750A61;1/2 jeu de plaque;Changement;60;;
+152750A61;Produit peinture;Produit peinture;;;500
+;;;;;
+561B33;Porte AVG;-;7000;800;-
+561B33;Aile AVG;-;1500;500;-
+561B33;                       -;Reparation;;1000;-
+561B33;Ingredients peinture;Produit peinture;-;-;700
+;;;;;
+991B72;Porte AVD;Reparation;                           -;700;-
+991B72;Aile AVD;Changement ;700;400;-
+991B72;Retroviseur;Changement ;800;200;-
+991B72;jente;Reparation;                           -;200;-
+991B72;Ingredients peinture;;;-;700
+;;;;;
+6968A24;Porte ARG ;changement ;3000;800;-
+6968A24;Feu ARG;-;500;-;-
+6968A24;Paneau;Reparation;-;1500;-
+6968A24;Parchoc AR;changement ;800;400;-
+6968A24;ploche AR ;Reparation;;1000;-
+6968A24;ingredients peinture;-;-;-;800
+;;;;;
+7271D8;parchoc AV;Reparation;-;500;
+7271D8;Aile AVD;Reparation;-;200;
+7271D9;Ingredients peinture;;;;600
+;;;;;
+10719E6;parchoc av ;Reparation;-;800;-
+10719E6;aile AVG ;Reparation;-;700;-
+10719E6;optique AVG ;Reparation;-;200;-
+10719E6;support de parchoc AVG ;Changement ;200;;-
+10719E6;ingredients peinture ;-;-;-;700
+;;;;;
+12919A25;Aile AVG;Reparation;-;600;-
+12919A25;parchoc AVG;Changement ;800;400;-
+12919A25;support de parchoc AVG ;-;150;-;-
+12919A25;ingredients peinture ;-;-;-;500
+;;;;;
+18194H6;Aile AVD;Changement ;700;400;-
+18194H6;Optique AVD ;Changement ;700;-;-
+18194H6;Parchoc AV;Changement ;1000;500;-
+18194H6;Calendre AV;Changement ;600;500;-
+18194H6;ingredients peinture ;-;-;0;500
+;;;;;
+20200A10;Parchoc AR;Reparation ;800;600;-
+;;;;;
+21740E6;Aile AVG ;Reparation ;-;800;-
+21740E6;Parchoc AV ;Reparation ;-;780;-
+21740E6;support de parchoc AVG ;Changement ;200;-;-
+21740E6;optique AVG;Changement ;1400;-;-
+21740E6;ingredients peinture ;;;-;700
+;;;;;
+22452B40;parchoc ;Reparation ;-;1200;-
+22452B40;ingredients peinture ;;;-;600
+;;;;;
+25346A49;parchoc AR;Reparation ;-;800;-
+25346A49;Aile ARD ;Reparation ;-;800;-
+25346A49;ingredients peinture ;;-;-;700
+;;;;;
+25665B6;Capot AV ;Changement ;1200;700;-
+25665B6;Optique AVD ;Changement ;600;-;-
+25665B6;Calendre ;Changement ;600;200;-
+25665B6;Aile AVD ;Reparation ;-;600;-
+25665B6;ingredients peinture ;-;-;-;700
+;;;;;
+27115B15;Parchoc AR;Reparation ;-;700;-
+27115B15;ingredients peinture ;-;-;-;500
+;;;;;
+27444A73;porte ARG ;Changement ;2000;500;-
+27444A73;Porte ARD ;Reparation ;-;600;-
+27444A73;parchoc AR;Reparation ;-;400;-
+27444A73;ingredients peinture ;;-;;700
+;;;;;
+27579A9;Aile AVD ;Reparation ;-;700;-
+27579A9;-;-;-;-;500
+;;;;;
+29444B7;Aile AVD;Reparation ;-;500;-
+29444B7;parchoc AV ;Reparation ;-;700;-
+29444B7;ingredients peinture ;-;-;-;500
+;;;;;
+29501H6;Male AR ;Reparation ;-;1200;-
+29501H6;Parchoc AR;Changement ;900;500;-
+29501H6;ingredients peinture ;-;-;-;700
+;;;;;
+34851B15;Aile ARD;Reparation ;-;600;-
+34851B15;Porte ARD ;Changement ;3900;700;-
+34851B15;Enjoliver;Changement ;1200;400;-
+34851B15;ingredients peinture ;-;-;-;800
+;;;;;
+35151A59;Porte AVD ;Reparation ;-;500;-
+35151A59;Aile AVD ;Changement ;500;300;-
+35151A59;Optique AVD ;Changement ;600;-;-
+35151A59;Support de L aile AVD ;Changement ;100;-;-
+35151A59;Parchoc  AV;Changement ;600;400;-
+35151A59;ingredients peinture ;-;-;-;600
+;;;;;
+43573D8 ;Parchoc AR;Changement ;2250;700;-
+43573D8;ingredients peinture ;-;-;-;500
+;;;;;
+45485B1;Aile ARG ;Reparation ;-;900;-
+45485B2;Parchoc AR ;Reparation ;-;600;-
+45485B3;ingredients peinture ;-;-;-;700
+;;;;;
+46056D8 ;Aile ARG ;Reparation ;-;500;
+46056D8 ;Parchoc AR ;Reparation ;-;600;
+46056D8 ;1 Pneu ;Changement ;500;-;
+46056D8 ;1 Jeute ;Changement ;300;-;
+46056D8 ;Enjoliver;Changement ;150;-;
+46056D8 ;ingredients peinture ;-;-;-;500
+;;;;;
+50546A44;Parchoc AR ;-;3500;600;
+;;;;;
+52804A14;parchoc AR ;Changenemt ;2000;600;
+52804A14;jupe AR ;Changenemt ;900;200;
+52804A14;ingredients peinture ;;;;500
+;;;;;
+54859A59;Male AR ;Reparation ;-;400;
+54859A59;Parchoc AR ;Reparation ;-;600;
+54859A59;Jupe AR ;Reparation ;-;300;
+54859A59;Plance AR;Reparation ;-;300;
+54859A59;ingredients peinture ;-;-;;600
+;;;;;
+62711A72;Parchoc AR ;Reparation ;-;600;
+62711A72;ingredients peinture ;-;-;-;400
+;;;;;
+7784D1;Capot AV;Reparation;0;700;
+7784D1;aile av;Changement;1200;;
+7784D1;optique av g;Remplacement;2500;;
+7784D1;parchock;Remplacement;3000;;
+7784D1;par bou;Remplacement;300;;
+7784D1;pneu;Remplacement;600;;
+7784D1;ingredients  peinture;Produit peinture;;;700
+;;;;;
+7785A81;Porte AVG;Reparation;;800;
+7785A81;ingredients  peinture;Produit peinture;;;500
+;;;;;
+8988E6;Aile AVD;Changement;6228;400;
+8988E6;Optique;Changement;23347;;
+8988E6;Parchoc AV;Changement;9986;800;
+8988E6;Support Parchoc;Changement;96;;
+8988E6;Parboue;Changement;892;;
+8988E6;ingredients  peinture;Produit peinture;;;800
+;;;;;
+9424B20;Parchoc AV;Reparation;;900;
+9424B20;Optique;Changement;6530;;
+9424B20;jupe ;Changement;2416;;
+9424B20;Enjoliveur;Changement;941;;
+9424B20;ingredients  peinture;Produit peinture;;;500
+;;;;;
+2631 A 25;Parchoc AV;Reparation;;500;
+2631 A 25;Aile AVD;Reparation;;400;
+2631 A 25;Porte AVD;Reparation;;700;
+2631 A 25;Optique;Changement;500;;
+2631 A 25;baguette Aile;Changement;100;;
+2631 A 25;Parboue;Changement;150;;
+2631 A 25;ingredients  peinture;Produit peinture;;;700
+;;;;;
+2809 B 72;Aile ARG;Reparation;;500;
+2809 B 72;Parchoc AV;Changement;1700;600;
+2809 B 72;Optique;Changement;2800;;
+2809 B 72;Support Parchoc;Changement;150;;
+2809 B 72;ingredients  peinture;Produit peinture;;;600
+;;;;;
+2834 B 72;Parchoc AR;Changement;2800;800;
+;ingredients  peinture;Produit peinture;;;500
+;;;;;
+49047 A 11;0;0;0;0;0
+;;;;;
+2738E1;jupe;Reparation;;700;
+2738E1;Male AR;Changement;;600;
+2738E1;Parchoc AR;Changement;;400;
+2738E1; 1/2 jeux de plaque;Changement;60;;
+2738E1;colle;Changement;250;200;
+2738E1;ingredients  peinture;Produit peinture;;;700
+;;;;;
+73148 H 6;Porte ARD;Changement;2500;800;
+73148 H 6;Aile ARD;Changement;2000;1200;
+73148 H 6;Bouchon ;Changement;400;100;
+73148 H 6;Montant central D;Reparation;;900;
+73148 H 6;Bas de caisse;Reparation;;900;
+73148 H 6;ingredients  peinture;Produit peinture;;;900
+;;;;;
+73301 A 48;0;0;0;0;0
+;;;;;
+73691 B 40;Parchoc AR;Changement;3000;600;
+73691 B 40;ingredients  peinture;Produit peinture;;;400
+;;;;;
+53638 B 8;Parchoc AV;Reparation;;700;
+53638 B 8;Capot AV;Reparation;;700;
+53638 B 8;Calendre;Reparation;;300;
+53638 B 8;jeux de plaque;Changement;60;;
+53638 B 8;ingredients  peinture;Produit peinture;;;600
+;;;;;
+54132 A 7;0;0;0;0;0
+;;;;;
+55791 A 72;0;0;0;0;0
+;;;;;
+56118 D 1;0;0;0;0;0
+;;;;;
+43394 D 8;Aile ARD;Reparation;;1000;
+43394 D 8;Parchoc AR;Changement;1000;400;
+43394 D 8;Feu ARD;Changement;600;;
+43394 D 8;Support Parchoc;Changement;200;;
+43394 D 8;ingredients  peinture;Produit peinture;;;600
+;;;;;
+43514 B 8;Parchoc AV;Reparation;;700;
+43514 B 8;ingredients  peinture;Produit peinture;;;500
+;;;;;
+43565 H 6;Aile ARG;Reparation;;600;
+43565 H 6;Porte ARG;Reparation;;500;
+43565 H 6;ingredients  peinture;Produit peinture;;;600
+;;;;;
+44177 A 14;0;0;0;0;0
+;;;;;
+45765 D 8;capot Av;Reparation;;800;
+45765 D 8;Parchoc AV;Reparation;;600;
+45765 D 8;ingredients  peinture;Produit peinture;;;700
+;;;;;
+45838 B 15;0;0;0;0;0
+;;;;;
+45903 A 7;0;0;0;0;0
+;;;;;
+45915 A 8;0;0;0;0;0
+;;;;;
+45915D1;Parchoc AV;Changement;1000;500;
+45915D1;Aile AVD;Changement;600;500;
+45915D1;Porte AVD;Reparation;;400;
+45915D1;ingredients  peinture;Produit peinture;;;600
+;;;;;
+42244 A 13;Aile AVG;Reparation;;700;
+42244 A 13;Parchoc AV;Reparation;;700;
+42244 A 13;Support Parchoc;Changement;200;;
+42244 A 13;ingredients  peinture;Produit peinture;;;600
+;;;;;
+83896 A 2;0;0;0;0;0
+;;;;;
+84698 D 1;Parchoc AR;Reparation;;1200;
+84698 D 1;ingredients  peinture;Produit peinture;;;500
+;;;;;
+85289 B 8;Porte;Reparation;;700;
+85289 B 8;Aile AVG;Reparation;;500;
+85289 B 8;support Aile;Reparation;;200;
+85289 B 8;Aile ARG;Reparation;;800;
+85289 B 8;ingredients  peinture;Produit peinture;;;900
+;;;;;
+43384B1;Aile AVG;Changement;1200;400;
+43384B1;Porte AVG;Changement;3200;600;
+43384B1;Porte ARG;Changement;3900;600;
+43384B1;Aile ARG;Reparation;;1000;
+43384B1;Montant central G;Reparation;;600;
+43384B1;Bas de caisse;Reparation;;600;
+43384B1;ingredients  peinture;Produit peinture;;;1000
+;;;;;
+36718 B 15;Parchoc AV;Reparation;;800;
+36718 B 15;jupe ;Reparation;;400;
+36718 B 15;ingredients  peinture;Produit peinture;;;600
+;;;;;
+37037 H 6;Paneau;Reparation;;700;
+37037 H 6;Parchoc AR;Reparation;;400;
+37037 H 6;Enjoliver;Reparation;;150;
+37037 H 6;ingredients  peinture;Produit peinture;;;600
+;;;;;
+37486 E 6;Aile AVD;Reparation;;600;
+37486 E 6;Parchoc AV;Reparation;;1200;
+37486 E 6;Aile AVD;Reparation;;300;
+37486 E 6;Optique;Reparation;;800;
+37486 E 6;ingredients  peinture;Produit peinture;;;800
+;;;;;
+38020 A 14;0;0;0;0;0
+;;;;;
+38199 D 6;Parchoc AV;Reparation;;400;
+38199 D 6;Aile AVG;Changement;500;300;
+38199 D 6;support;Changement;100;;
+38199 D 6;Porte AVG;Changement;1300;500;
+38199 D 6;Retroviseur;Changement;400;100;
+38199 D 6;ingredients  peinture;Produit peinture;;;600
+;;;;;
+46834 A 13;Aile AVG;Reparation;;400;
+46835 A 13;Porte AVG;Reparation;;500;
+46836 A 13;ingredients  peinture;Produit peinture;;;500
+;;;;;
+47709 A 11;jupe ;Changement;2000;200;
+47709 A 11;Aile AVG;Reparation;;600;
+47709 A 11;Porte AVG;Changement;4000;900;
+47709 A 11;Baguette Porte AVG;Changement;200;1000;
+47709 A 11;Parchoc AV;Reparation;900;;
+47709 A 11;Baguette Porte AVD;Changement;200;1000;
+47709 A 11;Porte ARG;Reparation;900;;
+47709 A 11;Retroviseur;Changement;2800;200;
+47709 A 11;ingredients  peinture;Produit peinture;;;900
+;;;;;
+49025 A 13;Parchoc AV;Changement;3000;600;
+49025 A 13;optique;Changement;2000;;
+49025 A 13;Support Parchoc;Changement;200;;
+49025 A 13;Parchoc AV;Reparation;;200;
+49025 A 13;antibrouillard;Changement;700;;
+49025 A 13;Enjoliver;Changement;200;;
+49025 A 13;ingredients  peinture;Produit peinture;;;500
+;;;;;
+49433 A 11;Aile ARG;Reparation;;1000;
+49433 A 11;Parchoc AR;Changement;1200;500;
+49433 A 11;Feu ARG;Changement;700;;
+49433 A 11;Parking Radar;Changement;300;;
+49433 A 11;Support Parchoc;Changement;200;;
+49433 A 11;Feu ARG;Changement;500;;
+49433 A 11;Porte ARG;Reparation;;500;
+49433 A 11;ingredients  peinture;Produit peinture;;;800
+;;;;;
+49673 A 56;Parchoc AR;Reparation;;500;
+49673 A 56;Aile ARG;Reparation;;500;
+49673 A 56;Porte ARG;;;300;
+49673 A 56;Poigne de porte;;;100;
+49673 A 56;ingredients  peinture;Produit peinture;;;500
+;;;;;
+50156 A 2;Male AR;Changement;3000;700;
+50156 A 2;Parchoc AR;Changement;2000;500;
+50156 A 2;jupe;Reparation;;1000;
+50156 A 2;ingredients  peinture;Produit peinture;;;800
+;;;;;
+50183 A 33;0;0;0;0;0
+;;;;;
+50996 A 2;Parchoc AR;Reparation;;500;
+50996 A 2;Aile ARG;Reparation;;900;
+50996 A 2;Porte ARG;Changement;2500;600;
+50996 A 2;Feu ARG;Changement;700;;
+50996 A 2;ingredients  peinture;Produit peinture;;;700
+;;;;;
+51111B1;0;0;0;0;0
+;;;;;
+51274 A 34;Aile ARD;Reparation;;500;
+51274 A 34;Porte ARD;Reparation;;600;
+51274 A 34;ingredients  peinture;Produit peinture;;;600
+;;;;;
+51430 E 6;Parchoc AR;Reparation;;400;
+51430 E 6;Porte ARD;Changement;8549;700;
+51430 E 6;Porte AVD;Changement;8705;700;
+51430 E 6;Poigne de porte;Changement;695;100;
+51430 E 6;Retroviseur;Changement;2830;200;
+51430 E 6;Aile AVD;Reparation;;500;
+51430 E 6;Aile ARD;Reparation;;900;
+51430 E 6;ingredients  peinture;Produit peinture;;;1200
+;;;;;
+78062 D 6;0;0;0;0;0
+;;;;;
+78093 A 7;0;0;0;0;0
+;;;;;
+78112 A 6;0;0;0;0;0
+;;;;;
+78307 A 7;0;0;0;0;0
+;;;;;
+79713 E 6;Porte ARD;Reparation;;700;
+79713 E 6;Jante ARD;Reparation;;100;
+79713 E 6;ingredients  peinture;Produit peinture;;;500
+;;;;;
+79878 B 6;0;0;0;0;0
+;;;;;
+79887 B 6;Male AR;Changement;3200;500;
+79887 B 6;Parchoc AR;Changement;2200;400;
+79887 B 6;jupe;Changement;900;1000;
+79887 B 6;jeux de plaque;Changement;60;;
+79887 B 6;Feu ARD;Changement;700;;
+79887 B 6;planche AR;Reparation;;500;
+79887 B 6;ingredients  peinture;Produit peinture;;;800
+;;;;;
+80284 B 6;Male AR;Reparation;;400;
+80284 B 6;Parchoc AR;Reparation;;500;
+80284 B 6;jupe;Reparation;;400;
+80284 B 6;Feu ARG;Changement;300;;
+80284 B 6;ingredients  peinture;Produit peinture;;;700
+;;;;;
+82678H1;0;0;0;0;0
+;;;;;
+83248 B 8;0;0;0;0;0
+;;;;;
+38626 A 49;optique;Changement;3791,54;200;
+38626 A 49;ingredients  peinture;Produit peinture;;;0
+;;;;;
+39436E1;Parchoc AV;Changement;5400;300;
+39436E1;Aile AVG;Changement;5500;400;
+39436E1;optique;Changement;24000;;
+39436E1;Support Parchoc;Changement;350;;
+39436E1;jupe;Reparation;;400;
+39436E1;ingredients  peinture;Produit peinture;;;800
+;;;;;
+40466 A  34 ;capot;Reparation;;800;
+40466 A  34 ;Parchoc AV;Changement;2000;600;
+40466 A  34 ;ingredients  peinture;Produit peinture;;;700
+;;;;;
+40509 B 1;0;0;0;0;0
+;;;;;
+41216 B 15;Porte ARG;Changement;2000;500;
+41216 B 15;Porte ARD;Changement;2000;500;
+41216 B 15;Parchoc AR;Changement;1000;;
+41216 B 15;jupe;Reparation;;800;
+41216 B 15;colle ;Changement;200;300;
+41216 B 15;ingredients  peinture;Produit peinture;;;800
+;;;;;
+41275 A 4;Aile ARG;Reparation;;500;
+41275 A 4;Parchoc AR;Reparation;;600;
+41275 A 4;ingredients  peinture;Produit peinture;;;600
+;;;;;
+57156 A 59;Parchoc AV;Reparation;;600;
+57156 A 59;grille;Changement;500;;
+57156 A 59;ingredients  peinture;Produit peinture;;;500
+;;;;;
+57160 A 2;Porte AVG;Reparation;;700;
+57160 A 2;Porte ARG;Changement;2900;700;
+57160 A 2;ingredients  peinture;Produit peinture;;;700
+;;;;;
+58099 D 6;Parchoc AR;Reparation;;1100;
+58099 D 6;detecteur;Changement;500;;
+58099 D 6;Feu ARG;Changement;900;;
+58099 D 6;ingredients  peinture;Produit peinture;;;500
+;;;;;
+58133  B 8;capot;Reparation;;900;
+58133  B 8;Parchoc AV;Reparation;;500;
+58133  B 8;Calendre;Changement;800;;
+58133  B 8;ingredients  peinture;Produit peinture;;;600
+;;;;;
+59100H6;0;0;0;0;0
+;;;;;
+59977B8;0;0;0;0;0
+;;;;;
+60674E1;Parchoc AR;Reparation;;1000;
+60674E1;ingredients  peinture;Produit peinture;;;500
+;;;;;
+60875A72;capot;Reparation;;800;
+60875A72;Aile AVD;Reparation;;600;
+60875A72;Parchoc AV;Reparation;;400;
+60875A72;ingredients  peinture;Produit peinture;;;700
+;;;;;
+62059A20;Aile AVG;Reparation;;600;
+62059A20;Porte AVG;Changement;2900;500;
+62059A20;Porte ARG;Reparation;;700;
+62059A20;ingredients  peinture;Produit peinture;;;800
+;;;;;
+15541H6;0;0;0;0;0
+;;;;;
+16080A34;Aile ARG;Reparation;;400;
+16080A34;Jupe AR;Reparation;;400;
+16080A34;Planche AR;Reparation;;200;
+16080A34;Male AR;Changement;1300;500;
+16080A34;Feu ARG;Changement;300;;
+16080A34;jeux de plaque;Changement;60;;
+16080A34;Parchoc AR;Reparation;;;
+16080A34;Produits peinture;Produits peinture;;;600
+;;;;;
+17927A38;Aile AVD;Reparation;;400;
+17927A38;Capot AV;Reparation;;600;
+17927A38;Parchoc AV;Changement;1100;400;
+17927A38;Optique;Changement;1200;;
+17927A38;Calendre;Changement;800;;
+17927A38;Produits peinture;Produits peinture;;;700
+;;;;;
+19262B15;Capot;Reparation;;400;
+19262B15;Calendre;Changement;200;100;
+19262B15;Parchoc AV;Changement;500;;
+19262B15;Produits peinture;Produits peinture;;;500
+;;;;;
+20786A13;Aile AVG;Reparation;;300;
+20786A13;Parchoc AV;Reparation;;400;
+20786A13;Signal AVG;Changement;100;;
+20786A13;Produits peinture;Produits peinture;;;400
+;;;;;
+22234A57;Male AR;Changement;2000;500;
+22234A57;Parchoc AR;Changement;1000;400;
+22234A57;Feu ARG;Changement;300;;
+22234A57;Feu ARD;Changement;300;;
+22234A57;Jupe AR;Reparation;;400;
+22234A57;Planche AR;Reparation;;400;
+22234A57;Produits peinture;Produits peinture;;;600
+;;;;;
+22546T6;Parchoc AR;Reparation;;700;
+22546T6;Parchoc AR;Reparation;;700;
+22546T6;Produits peinture;Produits peinture;;;900
+;;;;;
+ 22732B72;0;0;0;0;0
+;;;;;
+22767A81;0;0;0;0;0
+;;;;;
+23017E6;Porte AVG;Changement;2000;1000;
+23017E6;Produits peinture;Produits peinture;;;600
+;;;;;
+23412A72;Male AR;Reparation;;500;
+23412A72;Parchoc AR;Changement;600;300;
+23412A72;Feu ARD;Changement;250;;
+23412A72;Feu ARG;Changement;250;;
+23412A72;Jupe AR;Reparation;;400;
+23412A72;Planche AR;Reparation;;400;
+23412A72;Produits peinture;Produits peinture;;;700
+;;;;;
+36437D1;0;0;0;0;0
+;;;;;
+36290A49;0;0;0;0;0
+;;;;;
+35669A54;Male AR;Changement;2800;800;
+35669A54;Produits peinture;Produits peinture;;;500
+;;;;;
+32886A34;Male AR;Changement;2000;500;
+32886A34;Enjoliver;Changement;200;;
+32886A34;Parchoc AR;Changement;600;300;
+32886A34;Feu ARD;Changement;300;;
+32886A34;Feu ARG;Changement;300;;
+32886A34;Jupe AR;Reparation;;1000;
+32886A34;Planche AR;Reparation;;500;
+32886A34;Aile ARD;Reparation;;500;
+32886A34;Produits peinture;Produits peinture;;;700
+;;;;;
+32612A11;Male AR;Changement;2800;700;
+32612A12;Parchoc AR;Changement;1700;700;
+32612A13;Jupe AR;Reparation;;900;
+32612A14;Produits peinture;Produits peinture;;;700
+;;;;;
+31567A9;Aile ARG;Reparation;400;;
+31567A9;Porte ARG;Reparation;800;;
+31567A9;Porte AVG;Reparation;600;;
+31567A9;Bas de caisse;Reparation;400;;
+31567A9;Produits peinture;Produits peinture;;;700
+;;;;;
+31010A14;Capot;Reparation;;700;
+31010A14;Optique;Changement;400;;
+31010A14;Parchoc AV;Changement;1200;400;
+31010A14;Calendre;Changement;400;;
+31010A14;Grille;Reparation;500;;
+31010A14;Produits peinture;Produits peinture;;;600
+;;;;;
+30617A49;xxxx;;;;
+;;;;;
+30343B1;Retroviseur;Changement;600;200;
+30343B1;Aile AVG;Changement;100;;
+30343B1;Produits peinture;Produits peinture;;;150
+;;;;;
+30195A8;Parchoc AR;Reparation;;400;
+30195A8;Jupe du Parchoc AR;Reparation;;300;
+30195A8;Produits peinture;Produits peinture;;;500
+;;;;;
+28663B8;Aile AVG;Changement;400;500;
+28663B8;Parchoc AV;Changement;700;;
+28663B8;Support Parchoc;Changement;150;;
+28663B8;Produits peinture;Produits peinture;;;500
+;;;;;
+27549A9;Parchoc AV;Reparation;500;;
+27549A9;Optique;Changement;1800;;
+27549A9;Produits peinture;Produits peinture;;;500
+;;;;;
+27520A34;0;0;0;0;0
+;;;;;
+27462H6;capot;Changement;1500;400;
+27462H6;Parchoc AV;Changement;900;150;
+27462H6;Calendre;Changement;400;;
+27462H6;Optique;Changement;600;;
+27462H6;Optique;Changement;600;;
+27462H6;Grille;Changement;900;600;
+27462H6;jeux de plaque;Changement;60;;
+27462H6;Air Bag Velont;Changement;1700;500;
+27462H6;Produits peinture;Produits peinture;;;600
+;;;;;
+27421B7;Parchoc AV;Changement;1600;600;
+27421B7;Aile AVD;Changement;900;600;
+27421B7;Optique;Changement;1800;;
+27421B7;Support Parchoc;Changement;200;;
+27421B7;Produits peinture;Produits peinture;;;600
+;;;;;
+26645E6;Bagette Aile ARD;Reparation;;200;
+26645E6;Porte ARD;Changement;3200;800;
+26645E6;Porte AVD;Changement;3200;800;
+26645E6;Bagette Porte ARD;Changement;400;;
+26645E6;Bagette Porte AVD;Changement;400;;
+26645E6;Bagette Aile AVD;Reparation;;200;
+26645E6;Marche pied D;Changement;800;;
+26645E6;Produits peinture;Produits peinture;;;800
+;;;;;
+42158A14;Aile AVG;Reparation;;700;
+42158A14;Parchoc AV;Reparation;;200;
+42158A14;Support Parchoc;Changement;150;;
+42158A14;Optique;Changement;1800;;
+42158A14;Produits peinture;Produits peinture;;;500
+;;;;;
+42297B15;Parchoc AR;Reparation;;600;
+42297B15;Produits peinture;Produits peinture;;;400
+;;;;;
+42322H6;Male AR;Reparation;;600;
+42322H6;Parchoc AR;Changement;800;300;
+42322H6;Feu ARG;Changement;400;;
+42322H6;Jupe AR;Reparation;;900;
+42322H6;Produits peinture;Produits peinture;;;700
+;;;;;
+42536A49;0;0;0;0;0
+;;;;;
+43319D8;Parchoc AV;Reparation;;800;
+43319D8;Optique;Changement;1800;;
+43319D8;Aile AVG;Changement;1000;500;
+43319D8;Support Parchoc;Changement;200;;
+43319D8;Produits peinture;Produits peinture;;;700
+;;;;;
+1563A81;capot;Reparation;;600;
+1563A81;Aile AVD;Reparation;;600;
+1563A81;Optique;Changement;2200;;
+1563A81;Parchoc AV;Changement;3500;600;
+1563A81;Support Parchoc;Changement;150;;
+1563A81;Parboue;Changement;250;;
+1563A81;Parchoc AV;Changement;300;;
+1563A81;Ingredients peinture;Produit peinture;;;800
+;;;;;
+1592A65;Bas de caisse;Reparation;;800;
+1592A65;montant central gauche;Reparation;;800;
+1592A65;Porte AVG;Changement;1200;700;
+1592A65;Bougette Porte ARG;Changement;150;;
+1592A65;Porte ARG;Changement;1200;700;
+1592A65;Bougette Porte ARG;Changement;150;;
+1592A65;Ingredients peinture;Produit peinture;;;900
+;;;;;
+2295E1;Parchoc AV;Changement;2917;800;
+2295E1;Calendre;Changement;1652;;
+2295E1;Parboue;Changement;685;;
+2295E1;jeux de plaque;Changement;60;;
+2295E1;Ingredients peinture;Produit peinture;;;500
+;;;;;
+3317D6;Porte ARG;Reparation;;400;
+3317D6;Aile ARG;Reparation;;1000;
+3317D6;Parchoc AR;Changement;700;500;
+3317D6;Feu ARD;Changement;450;;
+3317D6;pneu;Changement;400;;
+3317D6;Enjoliver;Changement;100;;
+3317D6;Parboue;Changement;150;;
+3317D6;Ingredients peinture;Produit peinture;;;800
+;;;;;
+3413B2;Aile AVD;Changement;6000;300;
+3413B2;Porte AVD;Changement;2000;800;
+3413B2;Porte ARD;Changement;2000;800;
+3413B2;jente;Changement;250;;
+3413B2;Enjoliver;Changement;100;;
+3413B2;pneu;Changement;400;;
+3413B2;Porte AVD;Changement;400;;
+3413B2;Retroviseur;Changement;500;;
+3413B2;Ingredients peinture;Produit peinture;;;900
+;;;;;
+3500A24;Male AR;Changement;1200;500;
+3500A24;Parchoc AV;Changement;700;400;
+3500A24;jupe AR;Reparation;;800;
+3500A24;Parchoc AV;Reparation;;1200;
+3500A24;Ingredients peinture;Produit peinture;;;900
+;;;;;
+3836A61;capot;Reparation;;600;
+3836A61;Aile AVD;Changement;400;300;
+3836A61;Optique;Changement;400;;
+3836A61;Parchoc AV;Changement;700;400;
+3836A61;Calendre;Changement;200;100;
+3836A61;Ingredients peinture;Ingredients peinture;;;700
+;;;;;
+4930H6;Parchoc AR;Reparation;;800;
+4930H6;Ingredients peinture;Produit peinture;;;500
+;;;;;
+5655T6;Parchoc AR;Changement;1034;200;
+5655T6;Porte ARD;Reparation;;800;
+5655T6;Porte ARG;Changement;2579;600;
+5655T6;Feu ARD;;149;;
+5655T6;colle des 2 lunettes de ports;;3000;;
+5655T6;Ingredients peinture;Ingredients peinture;;;800
+;;;;;
+6354E6;Parchoc AV;Changement;900;700;
+6354E6;Calendre;Changement;600;;
+6354E6;Optique;Changement;800;;
+6354E6;Ingredients peinture;Produit peinture;;;500
+;;;;;
+6957B20;Porte AVD;Reparation;;400;
+6957B20;Aile AVD;Changement;700;;
+6957B20;Parchoc AV;Changement;1000;;
+6957B20;Optique;Changement;900;;
+6957B20;capot;Reparation;;500;
+6957B20;Antibrouillard AVD;Changement;250;;
+6957B20;Parboue;Changement;150;;
+6957B20;Calendre;Changement;300;;
+6957B20;Ingredients peinture;Produit peinture;;;500
+;;;;;
+730A57;Aile AVG;Reparation;;500;
+730A57;Parchoc AV;Reparation;;200;
+730A57;Calendre;Reparation;;;
+730A57;Ingredients peinture;Produit peinture;;;500
+;;;;;
+7402B7;Aile ARD;Reparation;;400;
+7402B7;Porte ARD;Changement;2500;600;
+7402B7;Porte AVD;Changement;2500;600;
+7402B7;Aile AVD;Changement;900;500;
+7402B7;Bas de caisse;Reparation;;900;
+7402B7;Montant AVD;Reparation;;600;
+7402B7;Ingredients peinture;Produit peinture;;;1000
+;;;;;
+332B7;Parchoc AR;Reparation;;800;
+332B7;Feu ARD;Changement;1300;;
+332B7;jupe AR;Reparation;;400;
+332B7;Ingredients peinture;Produit peinture;;;500
+;;;;;
+512A11;0;0;0;0;0
+;;;;;
+70294A26;0;0;0;0;0
+;;;;;
+71304B40;Aile AVG;Changement;700;300;
+71304B40;Porte AVG;Reparation;;700;
+71304B40;Retroviseur;Reparation;;200;
+71304B40;Ingredients peinture;Produit peinture;;;700
+;;;;;
+71677H6;Parchoc AR;Reparation;;700;
+71677H6;Compteforte ARD;Changement;250;;
+71677H6;Ingredients peinture;Produit peinture;;;400
+;;;;;
+73181A7;Aile AVG;Changement;600;400;
+73181A7;Sipale de l'aile AVG;Changement;260;;
+73181A7;Porte AVG;Changement;2000;600;
+73181A7;Retroviseur;Changement;700;200;
+73181A7;Poigne de Porte G;Changement;250;;
+73181A7;Ingredients peinture;Produit peinture;;;800
+;;;;;
+82871H6;Parchoc AR;Reparation;;700;
+;Ingredients peinture;Produit peinture;;;500
+;;;;;
+82871H6;0;0;0;0;0
+;;;;;
+83301A1;0;0;0;0;0
+;;;;;
+83514A33;0;0;0;0;0
+;;;;;
+85329A6;Aile AVG;Changement;600;400;
+85329A6;Parchoc AV;Changement;1000;500;
+85329A6;Optique;Changement;800;;
+85329A6;Support du parchoc AV coté G;Changement;150;;
+85329A6; Capot AV;Reparation;;700;
+85329A6;ingredient peinture;produit peinture;;;600
+;;;;;
+88927A3;capot Av;Reparation;;900;
+88927A3;Calendre;Changement;1400;;
+88927A3;Parchoc AV;Changement;2500;600;
+88927A3;Optique;Changement;2200;;
+88927A3;ingredient peinture;produit peinture;;;700
+;;;;;
+92204A40;Parchoc AR;Changement;600;400;
+92204A40;Aile ARD;Reparation;;600;
+92204A40;Feu ARD;Changement;350;;
+92204A40;ingredient peinture;produit peinture;;;500
+;;;;;
+96347H1;0;0;0;0;0
+;;;;;
+96495A72;Parchoc AR;Reparation;;500;
+96495A72;Aile ARD;Reparation;;500;
+96495A72;Porte ARD;Reparation;;700;
+96495A72;ingredient peinture;produit peinture;;;600
+;;;;;
+WW7387;Aile AVG;Changement;3900;600;
+WW7387;Aile AVG;Changement;800;;
+WW7387;Parchoc AV;Changement;4300;600;
+WW7387;Optique;Changement;9940;;
+WW7387;Grille du parchoc AV;Changement;1450;;
+WW7387;support du parchoc AV coté G;Changement;480;;
+WW7387;ingredient peinture;produit peinture;;;800
+;;;;;
+WW499734;Aile AVG;Reparation;;500;
+WW499734;Porte AVG;Changement;3500;700;
+WW499734;Porte ARG;Changement;3000;700;
+WW499734;Aile ARG;Reparation;;500;
+WW499734;ingredient peinture;produit peinture;;;900
+;;;;;
+WW840287;Male AR;Reparation;;800;
+WW840287;Parchoc AR;Reparation;;700;
+WW840287;ingredient peinture;produit peinture;;1200;600
+;;;;;
+WW872918;capot;Reparation;;1200;
+WW872918;Calendre;Changement;3800;;
+WW872918;Parchoc AV;Reparation;;1200;
+WW872918;ingredient peinture;produit peinture;;;800
+;;;;;
+WW925448;Parchoc AR;Reparation;;500;
+WW925448;Male AR;Reparation;;400;
+WW925448;Feux AR;Changement;;3200;
+WW925448;Parchoc AR;Reparation;;500;
+WW925448;ingredient peinture;produit peinture;;;600
+;;;;;
+WW94046;Bas de caisse;Reparation;;600;
+WW94046;Aile AVG;Reparation;;800;
+WW94046;Porte AVG;Changement;3500;700;
+WW94046;ingredient peinture;produit peinture;;;800
+;;;;;
+WW960769;0;0;0;0;0
+;;;;;
+WW979365;0;0;0;0;0
+;;;;;
+WW987687;0;0;0;0;0
+;;;;;
+WW993461;Male AR;Reparation;;800;
+WW993461;Parchoc AR;Changement;2880;;
+WW993461;jupe AR;Reparation;;400;
+WW993461;Planche;Reparation;;600;
+WW993461;ingredient peinture;produit peinture;;;700
+;;;;;
+WW996415;Parchoc AR;Changement;2880;600;
+WW996415;ingredient peinture;produit peinture;;;500
+;;;;;
+WW987687;0;0;0;0;0
+;;;;;
+62485A11;0;0;0;0;0
+;;;;;
+96209H6;Aile AVD;Changement;1000;300;
+96209H6;Optique;Changement;2400;;
+96209H6;Parchoc AV;Changement;2000;600;
+96209H6;Jupe du parchoc AV;Changement;1000;200;
+96209H6;Anti-Bruillard;Changement;600;;
+96209H6;Capot;Changement;2200;600;
+96209H6;Aile AVD;Changement;300;;
+96209H6;Parchoc AV;Changement;200;;
+96209H6;Parboue;Changement;300;;
+96209H6;ingredient peinture;produit peinture;;;900
+;;;;;
+98118A1;0;0;0;0;0
+;;;;;
+73301A48;0;0;0;0;0
+;;;;;
+91172A2;Parchoc AV;Reparation;;600;
+91172A2;Capot;Changement;2300;600;
+91172A2;Calendre;Reparation;;200;
+91172A2;ingredient peinture;produit peinture;;;700
+;;;;;
+97962A1;Parchoc AV;Changement;1200;500;
+97962A1;ingredient peinture;produit peinture;;;400
+;;;;;
+98163A72;Porte AVG;Changement;1800;500;
+98163A72;Porte ARG;Changement;1800;500;
+98163A72;Montont centrale G;Reparation;;900;
+98163A72;Aile AVG;;349;;
+98163A72;Aile ARG;Reparation;;600;
+98163A72;ingredient peinture;produit peinture;;;800
+;;;;;
+98447D6;Parchoc AV;Reparation;;500;
+98447D6;Support Parchoc;Changement;200;;
+98447D6;Aile AVG;Reparation;;700;
+98447D6;ingredient peinture;produit peinture;;;500
+;;;;;
+99094B8;Male AR;Reparation;;500;
+99094B8;Parchoc AR;Reparation;;500;
+99094B8;Camere de recule;;200;;
+99094B8;ingredient peinture;produit peinture;;;600
+;;;;;
+1027180;0;0;0;0;0
+;;;;;
+11023679;0;0;0;0;0
+;;;;;
+13029975;0;0;0;0;0
+;;;;;
+36049917;0;0;0;0;0
+;;;;;
+LATXCBLY9L10;0;0;0;0;0
+;;;;;
+WW2872;0;0;0;0;0
+;;;;;
+WW025578;Parchoc AR;Reparation;;800;
+WW025578;Feu ARG;Changement;318;;
+WW025578;ingredient peinture;produit peinture;;;500
+;;;;;
+WW043932;Aile ARD;Reparation;;900;
+WW043932;Parchoc AR;Reparation;;900;
+WW043932;Support Parchoc;Changement;411;;
+WW043932;Aile ARD;Reparation;;300;
+WW043932;ingredient peinture;produit peinture;;;800
+;;;;;
+WW527723;Porte AVD;Reparation;;1000;
+WW527723;Retroviseur;Changement;1000;;
+WW527723;ingredient peinture;produit peinture;;;500
+;;;;;
+93469E6;0;0;0;0;0
+;;;;;
+WW775438;0;0;0;0;0
+;;;;;
+89177A20;Capot AV;Reparation;;600;
+89177A20;Aile AVD;Reparation;;500;
+89177A20;Parchoc AV;Reparation;;500;
+89177A20;Calendre;Changement;1200;;
+89177A20;Optique;Changement;1500;;
+89177A20;ingredient peinture;produit peinture;;;700
+;;;;;
+89307A7;0;0;0;0;0
+;;;;;
+89528A2;Parchoc AV;Reparation;;500;
+89528A2;Aile AVG;Reparation;;700;
+89528A2;Retroviseur;Changement;800;800;
+89528A2;ingredient peinture;produit peinture;;;600
+;;;;;
+89810B6;0;0;0;0;0
+;;;;;
+90156A50;Male AR;Reparation;;400;
+90156A50;Paneau;Reparation;;400;
+90156A50;Feu ARG;Changement;200;;
+90156A50;ingredient peinture;produit peinture;;;500
+;;;;;
+90442A20;Parchoc AV;Reparation;;400;
+90442A20;Aile AVG;Reparation;;500;
+90442A20;Porte AVG;Reparation;;700;
+90442A20;Porte ARG;Reparation;;500;
+90442A20;ingredient peinture;produit peinture;;;700
+;;;;;
+90945D6;Porte ARD;Changement;1500;500;
+90945D6;Porte AVD;Changement;1500;500;
+90945D6;Retroviseur;Changement;400;100;
+90945D6;Optique;Changement;800;;
+90945D6;capot;Reparation;1200;500;
+90945D6;Aile ARD;Reparation;;500;
+90945D6;Montant centrale D;Reparation;;500;
+90945D6;Jupe d'aile AVD;Reparation;;300;
+90945D6;Aile AVD;Reparation;;300;
+90945D6;Bas de caisse;Reparation;;500;
+90945D6;ingredient peinture;produit peinture;;;800
+;;;;;
+91453A20;Parchoc AV;Reparation;;600;
+;ingredient peinture;produit peinture;;;400
+;;;;;
+92868A40;Male AR;Changement;2800;600;
+92868A40;Parchoc AR;Changement;3000;600;
+92868A40;Feu ARG;Changement;800;;
+92868A40;Aile ARG;Reparation;;900;
+92868A40;Support Parchoc Ar cote G;Changement;300;;
+92868A40;ingredient peinture;produit peinture;;;800
+;;;;;
+93302B16;0;0;0;0;0
+;;;;;
+87195A15;Aile ARD;Reparation;;600;
+87195A15;Parchoc AV;Changement;900;400;
+87195A15;Parboue;Changement;200;;
+87195A15;ingredient peinture;produit peinture;;;500
+;;;;;
+87461D1;0;0;0;0;0
+;;;;;
+87806D1;Porte AVD;Changement;1200;600;
+87806D1;Aile AVD;Changement;900;500;
+87806D1;Bagette aile AVD;Changement;300;100;
+87806D1;Bagette porte AVD;Changement;400;100;
+87806D1;Porte ARD;Reparation;;700;
+87806D1;Bagette porte ARD;Reparation;;100;
+87806D1;Retroviseur;Changement;500;100;
+87806D1;ingredient peinture;produit peinture;;;800
+;;;;;
+87836B6;Male AR;Changement;2000;500;
+87836B6;Parchoc AR;Changement;800;400;
+87836B6;Feu ARD;Changement;400;;
+87836B6;jupe AR;Reparation;;400;
+87836B6;ingredient peinture;produit peinture;;;600
+;;;;;
+86832B26;0;0;0;0;0
+;;;;;
+3603T6;0;0;0;0;0
+;;;;;
+WW891614;Parchoc AV;;;800;
+WW891614;ingredient peinture;produit peinture;;;500
+;;;;;
+WW901442;Parchoc AR;Reparation;;500;
+WW901442;jupe AR;Reparation;;500;
+WW901442;Planche;Reparation;;800;
+WW901442;ingredient peinture;produit peinture;;;600
+;;;;;
+WW962353;0;0;0;0;0
+;;;;;
+WW963246;0;0;0;0;0
+;;;;;
+63296E6;Aile ARG;Reparation;;400;
+63296E6;Parchoc AR;Changement;1200;500;
+63296E6;jupe AR;Changement;800;;
+63296E6;Feu ARG;Changement;400;;
+63296E6;Male AR;Reparation;;500;
+63296E6;ingredient peinture;produit peinture;;;600
+;;;;;
+63558A20;Parchoc AR;Changement;600;400;
+63558A20;Feu ARD;Changement;400;;
+63558A20;ingredient peinture;produit peinture;;;400
+;;;;;
+64494D1;capot;Reparation;;600;
+64494D1;Parchoc AR;Changement;2800;450;
+64494D1;Optique;Changement;1000;;
+64494D1;ingredient peinture;produit peinture;;;600
+;;;;;
+64534B8;Parchoc AR;Changement;1800;700;
+64534B8;ingredient peinture;produit peinture;;;500
+;;;;;
+66788A72;Parchoc AR;Reparation;;500;
+66788A72;Aile ARD;Reparation;;650;
+66788A72;ingredient peinture;produit peinture;;;500
+;;;;;
+66914H6;0;0;0;0;0
+;;;;;
+68520H6;Porte ARG;Reparation;;1000;
+68520H6;ingredient peinture;produit peinture;;;600
+;;;;;
+69398A2;Parchoc AV;Changement;2600;800;
+69398A2;Parchoc AV;Changement;1450;;
+69398A2;ingredient peinture;produit peinture;;;500
+;;;;;
+72047A7;0;0;0;0;0
+;;;;;
+72094B40;Male AR;Changement;2000;500;
+72094B40;Parchoc AR;Changement;1200;500;
+72094B40;jupe AR;Reparation;;400;
+72094B40;ingredient peinture;produit peinture;;;700
+;;;;;
+72123A1;Aile AVD;Changement;;400;
+72123A1;Jupe AVD;Reparation;200;;
+72123A1;Parchoc AV;Reparation;1500;;
+72123A1;ingredient peinture;produit peinture;;;700
+;;;;;
+72349A1;0;0;0;0;0
+;;;;;
+72621A4;0;0;0;0;0
+;;;;;
+WW025578;Parchoc AR;reparation;;800;
+WW025578;Feu ARG;changement;320;;
+WW025578;ingredient peinture;produit peinture;;;500
+;;;;;
+81778H6;Parchoc AV;reparation;;500;
+81778H6;Aile AVG;reparation;;500;
+81778H6;ingredient peinture;produit peinture;;;500

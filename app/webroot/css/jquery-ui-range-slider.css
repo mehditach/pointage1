@@ -1,0 +1,18 @@
+.ui-slider-range .range-label {
+      position: absolute;
+    text-align: center;
+    display: inline-block;
+    vertical-align: middle;
+    *vertical-align: auto;
+    *zoom: 1;
+    *display: inline;
+    width: 100%;
+    margin: 0 auto;
+    top: -8px;
+    background: #ffffff00;
+    padding: 5px;
+    color: white;
+
+}
+
+/*# sourceMappingURL=jquery-ui-range-slider.css.map */

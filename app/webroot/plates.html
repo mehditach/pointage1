@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Plates - ZKTeco Camera</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .controls input {
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .controls button {
+            padding: 10px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .controls button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 20px 30px;
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .stat-box {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .label {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        th:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .plate-number {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .confidence {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .confidence.high {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .confidence.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .confidence.low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+            font-size: 1.2em;
+        }
+        
+        .refresh-info {
+            text-align: center;
+            padding: 10px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 License Plate Detection System</h1>
+            <p>Real-time monitoring from ZKTeco Camera</p>
+        </div>
+        
+        <div class="controls">
+            <input type="date" id="fromDate" value="">
+            <input type="date" id="toDate" value="">
+            <button onclick="fetchFromCamera()">🔄 Fetch from Camera</button>
+            <button onclick="loadLocalData()">📋 Show Saved Plates</button>
+            <button onclick="exportToCSV()">💾 Export CSV</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="number" id="totalPlates">0</div>
+                <div class="label">Total Plates</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="todayPlates">0</div>
+                <div class="label">Today</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="avgConfidence">0%</div>
+                <div class="label">Avg Confidence</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search by plate number..." onkeyup="filterTable()">
+            </div>
+            
+            <div id="tableContainer">
+                <div class="loading">Loading plates...</div>
+            </div>
+            
+            <div class="refresh-info" id="refreshInfo"></div>
+        </div>
+    </div>
+
+    <script>
+        let allPlates = [];
+        
+        // Set default dates
+        document.getElementById('toDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('fromDate').value = new Date(Date.now() - 7*24*60*60*1000).toISOString().split('T')[0];
+        
+        // Load on page load
+        window.onload = function() {
+            fetchFromCamera();
+        };
+        
+        // Fetch plates directly from camera
+        async function fetchFromCamera() {
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+            
+            document.getElementById('tableContainer').innerHTML = '<div class="loading">⏳ Fetching plates from camera...</div>';
+            
+            try {
+                const response = await fetch(`fetch_from_camera.php?from=${fromDate}&to=${toDate}`);
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Process the data based on camera response format
+                    if (result.data) {
+                        allPlates = processPlatesData(result.data);
+                        displayPlates(allPlates);
+                        updateStats(allPlates);
+                    } else if (result.raw_data) {
+                        document.getElementById('tableContainer').innerHTML = 
+                            '<div class="error"><strong>Raw Data Received:</strong><br>' + 
+                            '<pre>' + JSON.stringify(result.raw_data, null, 2) + '</pre></div>';
+                    }
+                } else {
+                    document.getElementById('tableContainer').innerHTML = 
+                        '<div class="error"><strong>Error:</strong> ' + result.message + '</div>' +
+                        '<div style="padding: 20px;"><strong>Trying alternative method...</strong></div>';
+                    
+                    // Try alternative: Load from saved plates
+                    setTimeout(() => loadLocalData(), 2000);
+                }
+            } catch (error) {
+                document.getElementById('tableContainer').innerHTML = 
+                    '<div class="error"><strong>Connection Error:</strong> ' + error.message + '</div>' +
+                    '<div style="padding: 20px;"><button onclick="loadLocalData()">Load Saved Plates Instead</button></div>';
+            }
+        }
+        
+        // Load locally saved plates
+        async function loadLocalData() {
+            document.getElementById('tableContainer').innerHTML = '<div class="loading">⏳ Loading saved plates...</div>';
+            
+            try {
+                const response = await fetch('plates.json');
+                if (response.ok) {
+                    allPlates = await response.json();
+                    displayPlates(allPlates);
+                    updateStats(allPlates);
+                } else {
+                    document.getElementById('tableContainer').innerHTML = 
+                        '<div class="no-data">📭 No saved plates found.<br><br>' +
+                        'Plates will appear here once the camera detects vehicles.</div>';
+                }
+            } catch (error) {
+                document.getElementById('tableContainer').innerHTML = 
+                    '<div class="no-data">📭 No data available yet.<br><br>' +
+                    'Please wait for vehicles to pass by the camera.</div>';
+            }
+        }
+        
+        function processPlatesData(data) {
+            // This function adapts different camera response formats
+            // Adjust based on actual camera API response
+            if (Array.isArray(data)) {
+                return data;
+            } else if (data.results) {
+                return data.results;
+            } else if (data.plates) {
+                return data.plates;
+            }
+            return [];
+        }
+        
+        function displayPlates(plates) {
+            if (!plates || plates.length === 0) {
+                document.getElementById('tableContainer').innerHTML = 
+                    '<div class="no-data">📭 No plates found for selected date range.</div>';
+                return;
+            }
+            
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('id')">#</th>
+                            <th onclick="sortTable('time')">📅 Date & Time</th>
+                            <th onclick="sortTable('plate')">🚗 Plate Number</th>
+                            <th onclick="sortTable('confidence')">✓ Confidence</th>
+                            <th onclick="sortTable('lane')">🛣️ Lane</th>
+                            <th>📍 Country</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            plates.forEach((item, index) => {
+                const confidence = parseFloat(item.confidence || item.Conf || 0);
+                const confidenceClass = confidence >= 90 ? 'high' : confidence >= 70 ? 'medium' : 'low';
+                
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.time || item.Time || item.timestamp || 'N/A'}</td>
+                        <td><span class="plate-number">${item.plate || item.Plate || 'UNKNOWN'}</span></td>
+                        <td><span class="confidence ${confidenceClass}">${confidence.toFixed(1)}%</span></td>
+                        <td>${item.lane || item.Lane || item.IDLAN || 'N/A'}</td>
+                        <td>${item.country || item.Country || 'Morocco'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = html;
+            document.getElementById('refreshInfo').innerHTML = 
+                `Last updated: ${new Date().toLocaleString()} | Total: ${plates.length} plates`;
+        }
+        
+        function updateStats(plates) {
+            const total = plates.length;
+            const today = new Date().toISOString().split('T')[0];
+            const todayCount = plates.filter(p => (p.time || p.timestamp || '').startsWith(today)).length;
+            const avgConf = plates.reduce((sum, p) => sum + parseFloat(p.confidence || 0), 0) / total;
+            
+            document.getElementById('totalPlates').textContent = total;
+            document.getElementById('todayPlates').textContent = todayCount;
+            document.getElementById('avgConfidence').textContent = avgConf.toFixed(1) + '%';
+        }
+        
+        function filterTable() {
+            const input = document.getElementById('searchInput').value.toUpperCase();
+            const filtered = allPlates.filter(item => 
+                (item.plate || item.Plate || '').toUpperCase().includes(input)
+            );
+            displayPlates(filtered);
+        }
+        
+        function sortTable(column) {
+            allPlates.sort((a, b) => {
+                const valA = a[column] || '';
+                const valB = b[column] || '';
+                return valA > valB ? 1 : -1;
+            });
+            displayPlates(allPlates);
+        }
+        
+        function exportToCSV() {
+            let csv = 'Date,Time,Plate,Confidence,Lane,Country\n';
+            allPlates.forEach(item => {
+                csv += `${item.time || ''},${item.plate || ''},${item.confidence || ''},${item.lane || ''},${item.country || ''}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plates_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+        
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            fetchFromCamera();
+        }, 30000);
+    </script>
+</body>
+</html>

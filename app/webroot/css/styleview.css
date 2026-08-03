@@ -1,0 +1,223 @@
+.board_wrapper {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    white-space: nowrap;
+    overflow-x: auto;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-box;
+}
+.board_wrapper .single_board .main_board_card .board_card_list .card .card-body {
+
+    padding: 12px;
+}
+.fa-enter{
+    color: #03e85f !important ;
+}
+.fa-sortie{
+    color: #e64b55 !important;  
+}
+.board_wrapper .single_board .main_board_card{
+    padding: 10px;
+}
+.ABSENT{
+    background-color: #FFE2E5 !important;
+}
+.Retard{
+    background-color: #FFF4DE !important;
+}
+.Present{
+    background-color: #E2FFF6 !important;
+}
+.OFF{
+    background-color: #ff5454a1 !important;
+}
+
+.positive_cls {
+    background: #E2FFE2;
+    color: #64E355;
+}
+.nigative_cls{
+    background: #FFEFF1;
+    color: #FE8794;
+}
+
+.positive_cls, .nigative_cls {
+    padding: 2px 7px;
+    font-size: 14px;
+    margin: 0px 3px;
+    font-weight: 700;
+    display: inline-block;
+    border-radius: 8px;
+}
+
+
+.board_wrapper .single_board {
+    width: -webkit-fill-available;
+}
+.common_date_picker{
+    display: inline-block;
+}
+.btn_date{
+    font-size: 20px;
+    font-weight: 700;
+    background: #84e0be;
+    display: inline-block;
+    border-radius: 8px;
+    padding: 5px 17px;
+    color: #ffffff;
+    border: 1px solid #00BF78;
+    margin-left: 10px;
+}
+.common_date_picker input {
+    width: 371px;
+    height: 45px;
+}
+.profil-img img{
+    border-radius: 217px;
+    height: 249px;
+}
+.white_card .white_card_body {
+    padding: 5px 30px 25px 30px;
+}
+.card-body-profil{
+    background-color: #EEE5FF !important;
+    background: url('/img/shape_2.svg');
+    background-size: cover;
+    background-position: top right;
+    background-repeat: no-repeat;
+}
+.modal-lg, .modal-xl {
+    max-width: 942px;
+}
+.social_media img{
+    height: 45px;
+}
+.social_media {
+    background: #ffffff;
+    font-size: 0px;
+    color: #fff;
+}
+/* graph style  */
+
+.table-responsive{
+    background: white;
+    border-radius: 20px;
+}
+.graph{
+    background:white;
+    border-radius:15px;
+    display: flex;
+    flex-direction: row;
+}
+.item-view{
+    background: #85e0bf;
+    padding: 15px;
+    width: 60px;
+    text-align: center;
+    border-radius: 10px;
+    color: white;
+    border: 1px solid #35ae4f;
+}
+#presence,#absent,#retard{
+    height: 150px!important;
+    width: 150px!important;
+}
+.table td{
+    vertical-align: middle;
+}
+.data{
+    display: flex;
+    margin-top: 14px;
+    flex-direction: column;
+    margin-left: 20px;
+}
+.detail{
+    font-size: 13px;
+    display: flex;
+    flex-direction: row;
+    font-family: "Poppins";
+    color:#888888;
+    font-weight: 500;
+}
+.colorsetat{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.colorspersonne{
+    display: flex;
+    flex-direction: column;   
+    margin-top: 8%;
+}
+.circle{
+    width:10px;
+    height:10px;
+    margin-right:5px;
+    border-radius:50%;
+}
+.detail svg{
+    margin-right:7px
+}
+.colorspersonne svg {
+    width: 17px;
+}
+.info-box {
+    box-shadow: 0 0 1px rgb(0 0 0 / 13%), 0 1px 3px rgb(0 0 0 / 20%);
+    border-radius: .25rem;
+    background-color: #fff;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    margin-bottom: 1rem;
+    min-height: 80px;
+    padding: .5rem;
+    position: relative;
+    width: 100%;
+}
+.info-box .info-box-icon {
+    border-radius: .25rem;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    font-size: 1.875rem;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    text-align: center;
+    width: 70px;
+}
+.info-box .info-box-content {
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    line-height: 1.8;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    padding: 0 10px;
+}
+.info-box .info-box-text, .info-box .progress-description {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.info-box .info-box-number {
+    display: block;
+    margin-top: .25rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}

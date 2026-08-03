@@ -1,0 +1,4753 @@
+
+
+=== 2026-01-13 00:05:14 ===
+Method: GET
+GET: Array
+(
+)
+
+POST: Array
+(
+)
+
+Raw Input: 
+
+
+=== 2026-01-13 00:05:14 ===
+Method: GET
+GET: Array
+(
+)
+
+POST: Array
+(
+)
+
+Raw Input: 
+ERROR: No plate data in request
+
+
+=== 2026-01-13 00:05:19 ===
+Method: GET
+GET: Array
+(
+)
+
+POST: Array
+(
+)
+
+Raw Input: 
+
+
+=== 2026-01-13 00:05:19 ===
+Method: GET
+GET: Array
+(
+)
+
+POST: Array
+(
+)
+
+Raw Input: 
+ERROR: No plate data in request
+
+
+=== 2026-01-13 06:49:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 51744B72
+    [time] => 2026-01-13T06:49:19.857
+    [confidence] => 85.27
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=51744B72&time=2026-01-13T06:49:19.857&confidence=85.27&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 06:49:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 51744B72
+    [time] => 2026-01-13T06:49:19.857
+    [confidence] => 85.27
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=51744B72&time=2026-01-13T06:49:19.857&confidence=85.27&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 51744B72
+
+
+=== 2026-01-13 08:05:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 9976B72
+    [time] => 2026-01-13T08:05:34.400
+    [confidence] => 80.68
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=9976B72&time=2026-01-13T08:05:34.400&confidence=80.68&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:05:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 9976B72
+    [time] => 2026-01-13T08:05:34.400
+    [confidence] => 80.68
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=9976B72&time=2026-01-13T08:05:34.400&confidence=80.68&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 9976B72
+
+
+=== 2026-01-13 08:15:33 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1401B6
+    [time] => 2026-01-13T08:15:51.152
+    [confidence] => 81.64
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1401B6&time=2026-01-13T08:15:51.152&confidence=81.64&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:15:33 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1401B6
+    [time] => 2026-01-13T08:15:51.152
+    [confidence] => 81.64
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1401B6&time=2026-01-13T08:15:51.152&confidence=81.64&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 1401B6
+
+
+=== 2026-01-13 08:17:53 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:11.358
+    [confidence] => 86.41
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:11.358&confidence=86.41&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:17:53 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:11.358
+    [confidence] => 86.41
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:11.358&confidence=86.41&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:17:55 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:13.692
+    [confidence] => 91.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:13.692&confidence=91.18&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:17:55 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:13.692
+    [confidence] => 91.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:13.692&confidence=91.18&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:17:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:14.764
+    [confidence] => 91.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:14.764&confidence=91.18&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:17:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:14.764
+    [confidence] => 91.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:14.764&confidence=91.18&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:18.089
+    [confidence] => 88.66
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:18.089&confidence=88.66&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:18.089
+    [confidence] => 88.66
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:18.089&confidence=88.66&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:20.274
+    [confidence] => 90.22
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:20.274&confidence=90.22&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:20.274
+    [confidence] => 90.22
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:20.274&confidence=90.22&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:03 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:21.450
+    [confidence] => 92.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:21.450&confidence=92.45&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:03 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:21.450
+    [confidence] => 92.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:21.450&confidence=92.45&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:23.593
+    [confidence] => 91.15
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:23.593&confidence=91.15&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:23.593
+    [confidence] => 91.15
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:23.593&confidence=91.15&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:09 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:27.944
+    [confidence] => 86.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:27.944&confidence=86.82&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:09 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:27.944
+    [confidence] => 86.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:27.944&confidence=86.82&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:30.121
+    [confidence] => 90.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:30.121&confidence=90.02&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:30.121
+    [confidence] => 90.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:30.121&confidence=90.02&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T60
+    [time] => 2026-01-13T08:18:31.506
+    [confidence] => 89.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T60&time=2026-01-13T08:18:31.506&confidence=89.45&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T60
+    [time] => 2026-01-13T08:18:31.506
+    [confidence] => 89.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T60&time=2026-01-13T08:18:31.506&confidence=89.45&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T60
+
+
+=== 2026-01-13 08:18:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:33.678
+    [confidence] => 91.41
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:33.678&confidence=91.41&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:33.678
+    [confidence] => 91.41
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:33.678&confidence=91.41&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:19 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:36.947
+    [confidence] => 89.49
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:36.947&confidence=89.49&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:19 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:36.947
+    [confidence] => 89.49
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:36.947&confidence=89.49&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:38.075
+    [confidence] => 91.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:38.075&confidence=91.31&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:38.075
+    [confidence] => 91.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:38.075&confidence=91.31&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:21 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:40.184
+    [confidence] => 88.80
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:40.184&confidence=88.80&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:21 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:40.184
+    [confidence] => 88.80
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:40.184&confidence=88.80&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:25 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:43.521
+    [confidence] => 90.91
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:43.521&confidence=90.91&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:25 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:43.521
+    [confidence] => 90.91
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:43.521&confidence=90.91&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:26 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:44.994
+    [confidence] => 90.97
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:44.994&confidence=90.97&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:26 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:44.994
+    [confidence] => 90.97
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:44.994&confidence=90.97&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:27 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:46.042
+    [confidence] => 89.60
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:46.042&confidence=89.60&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:27 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:46.042
+    [confidence] => 89.60
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:46.042&confidence=89.60&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:28 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:47.091
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:47.091&confidence=90.40&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:28 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:47.091
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:47.091&confidence=90.40&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:49.201
+    [confidence] => 89.11
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:49.201&confidence=89.11&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:49.201
+    [confidence] => 89.11
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:49.201&confidence=89.11&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:32 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:50.262
+    [confidence] => 90.27
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:50.262&confidence=90.27&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:32 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:50.262
+    [confidence] => 90.27
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:50.262&confidence=90.27&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:33 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:51.798
+    [confidence] => 90.20
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:51.798&confidence=90.20&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:33 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:51.798
+    [confidence] => 90.20
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:51.798&confidence=90.20&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:52.936
+    [confidence] => 89.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:52.936&confidence=89.53&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:52.936
+    [confidence] => 89.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:52.936&confidence=89.53&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:54.117
+    [confidence] => 90.95
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:54.117&confidence=90.95&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:54.117
+    [confidence] => 90.95
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:54.117&confidence=90.95&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:38 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:56.416
+    [confidence] => 90.88
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:56.416&confidence=90.88&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:38 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:56.416
+    [confidence] => 90.88
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:56.416&confidence=90.88&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:39 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:57.475
+    [confidence] => 89.57
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:57.475&confidence=89.57&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:39 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:57.475
+    [confidence] => 89.57
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:57.475&confidence=89.57&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:58.736
+    [confidence] => 89.71
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:58.736&confidence=89.71&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:18:58.736
+    [confidence] => 89.71
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:18:58.736&confidence=89.71&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:00.901
+    [confidence] => 91.71
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:00.901&confidence=91.71&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:00.901
+    [confidence] => 91.71
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:00.901&confidence=91.71&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:43 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:01.987
+    [confidence] => 91.54
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:01.987&confidence=91.54&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:43 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:01.987
+    [confidence] => 91.54
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:01.987&confidence=91.54&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:06.806
+    [confidence] => 89.81
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:06.806&confidence=89.81&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:06.806
+    [confidence] => 89.81
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:06.806&confidence=89.81&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:52 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:10.506
+    [confidence] => 90.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:10.506&confidence=90.82&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:52 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:10.506
+    [confidence] => 90.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:10.506&confidence=90.82&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:55 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:13.522
+    [confidence] => 86.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:13.522&confidence=86.82&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:55 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:13.522
+    [confidence] => 86.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:13.522&confidence=86.82&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:14.573
+    [confidence] => 90.78
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:14.573&confidence=90.78&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:14.573
+    [confidence] => 90.78
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:14.573&confidence=90.78&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:18:59 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:18.043
+    [confidence] => 92.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:18.043&confidence=92.39&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:18:59 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:18.043
+    [confidence] => 92.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:18.043&confidence=92.39&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:19.131
+    [confidence] => 92.01
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:19.131&confidence=92.01&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:19.131
+    [confidence] => 92.01
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:19.131&confidence=92.01&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:01 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:20.216
+    [confidence] => 88.29
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:20.216&confidence=88.29&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:01 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:20.216
+    [confidence] => 88.29
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:20.216&confidence=88.29&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:21.290
+    [confidence] => 92.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:21.290&confidence=92.23&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:02 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:21.290
+    [confidence] => 92.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:21.290&confidence=92.23&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:23.375
+    [confidence] => 91.37
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:23.375&confidence=91.37&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:23.375
+    [confidence] => 91.37
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:23.375&confidence=91.37&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:06 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:24.431
+    [confidence] => 94.76
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:24.431&confidence=94.76&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:06 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:24.431
+    [confidence] => 94.76
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:24.431&confidence=94.76&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:25.649
+    [confidence] => 89.92
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:25.649&confidence=89.92&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:25.649
+    [confidence] => 89.92
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:25.649&confidence=89.92&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:08 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:26.724
+    [confidence] => 84.69
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:26.724&confidence=84.69&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:08 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:26.724
+    [confidence] => 84.69
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:26.724&confidence=84.69&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:10 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:29.369
+    [confidence] => 93.00
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:29.369&confidence=93.00&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:10 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:29.369
+    [confidence] => 93.00
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:29.369&confidence=93.00&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:30.367
+    [confidence] => 93.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:30.367&confidence=93.16&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:12 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:30.367
+    [confidence] => 93.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:30.367&confidence=93.16&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:32.567
+    [confidence] => 89.90
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:32.567&confidence=89.90&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:32.567
+    [confidence] => 89.90
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:32.567&confidence=89.90&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:33.748
+    [confidence] => 88.87
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:33.748&confidence=88.87&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:33.748
+    [confidence] => 88.87
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:33.748&confidence=88.87&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:34.792
+    [confidence] => 91.28
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:34.792&confidence=91.28&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:34.792
+    [confidence] => 91.28
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:34.792&confidence=91.28&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:35.891
+    [confidence] => 87.11
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:35.891&confidence=87.11&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:35.891
+    [confidence] => 87.11
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:35.891&confidence=87.11&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:18 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:36.922
+    [confidence] => 92.50
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:36.922&confidence=92.50&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:18 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:36.922
+    [confidence] => 92.50
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:36.922&confidence=92.50&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:19 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:37.969
+    [confidence] => 90.14
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:37.969&confidence=90.14&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:19 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:37.969
+    [confidence] => 90.14
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:37.969&confidence=90.14&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:39.068
+    [confidence] => 91.95
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:39.068&confidence=91.95&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:39.068
+    [confidence] => 91.95
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:39.068&confidence=91.95&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:41.245
+    [confidence] => 91.07
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:41.245&confidence=91.07&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:41.245
+    [confidence] => 91.07
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:41.245&confidence=91.07&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:42.553
+    [confidence] => 92.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:42.553&confidence=92.75&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:42.553
+    [confidence] => 92.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:42.553&confidence=92.75&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:26 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:44.716
+    [confidence] => 90.63
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:44.716&confidence=90.63&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:26 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:44.716
+    [confidence] => 90.63
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:44.716&confidence=90.63&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:27 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:45.805
+    [confidence] => 92.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:45.805&confidence=92.75&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:27 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:45.805
+    [confidence] => 92.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:45.805&confidence=92.75&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:47.293
+    [confidence] => 85.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:47.293&confidence=85.82&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:47.293
+    [confidence] => 85.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:47.293&confidence=85.82&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:31 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:48.359
+    [confidence] => 92.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:48.359&confidence=92.82&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:31 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:48.359
+    [confidence] => 92.82
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:48.359&confidence=92.82&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:32 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:49.744
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:49.744&confidence=90.40&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:32 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:49.744
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:49.744&confidence=90.40&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:52.712
+    [confidence] => 92.92
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:52.712&confidence=92.92&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:52.712
+    [confidence] => 92.92
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:52.712&confidence=92.92&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:53.734
+    [confidence] => 90.38
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:53.734&confidence=90.38&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:53.734
+    [confidence] => 90.38
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:53.734&confidence=90.38&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:54.844
+    [confidence] => 92.28
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:54.844&confidence=92.28&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:54.844
+    [confidence] => 92.28
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:54.844&confidence=92.28&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:56.306
+    [confidence] => 89.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:56.306&confidence=89.16&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:56.306
+    [confidence] => 89.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:56.306&confidence=89.16&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:57.405
+    [confidence] => 93.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:57.405&confidence=93.52&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:57.405
+    [confidence] => 93.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:57.405&confidence=93.52&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:41 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:59.656
+    [confidence] => 92.49
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:59.656&confidence=92.49&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:41 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:19:59.656
+    [confidence] => 92.49
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:19:59.656&confidence=92.49&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:19:43 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:20:02.160
+    [confidence] => 88.93
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:20:02.160&confidence=88.93&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:19:43 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 77565T6
+    [time] => 2026-01-13T08:20:02.160
+    [confidence] => 88.93
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=77565T6&time=2026-01-13T08:20:02.160&confidence=88.93&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 77565T6
+
+
+=== 2026-01-13 08:33:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 10069U6
+    [time] => 2026-01-13T08:33:54.437
+    [confidence] => 83.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=10069U6&time=2026-01-13T08:33:54.437&confidence=83.09&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:33:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 10069U6
+    [time] => 2026-01-13T08:33:54.437
+    [confidence] => 83.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=10069U6&time=2026-01-13T08:33:54.437&confidence=83.09&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 10069U6
+
+
+=== 2026-01-13 08:52:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:29.123
+    [confidence] => 87.78
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:29.123&confidence=87.78&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:29.123
+    [confidence] => 87.78
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:29.123&confidence=87.78&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:52:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:32.298
+    [confidence] => 91.29
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:32.298&confidence=91.29&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:32.298
+    [confidence] => 91.29
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:32.298&confidence=91.29&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:52:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:33.392
+    [confidence] => 92.00
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:33.392&confidence=92.00&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:33.392
+    [confidence] => 92.00
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:33.392&confidence=92.00&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:52:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:34.612
+    [confidence] => 91.19
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:34.612&confidence=91.19&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:34.612
+    [confidence] => 91.19
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:34.612&confidence=91.19&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:52:22 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:40.733
+    [confidence] => 87.55
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:40.733&confidence=87.55&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:22 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:40.733
+    [confidence] => 87.55
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:40.733&confidence=87.55&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:52:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:41.832
+    [confidence] => 85.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:41.832&confidence=85.18&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:52:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 47333B6
+    [time] => 2026-01-13T08:52:41.832
+    [confidence] => 85.18
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=47333B6&time=2026-01-13T08:52:41.832&confidence=85.18&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 47333B6
+
+
+=== 2026-01-13 08:55:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99485T6
+    [time] => 2026-01-13T08:56:06.044
+    [confidence] => 94.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99485T6&time=2026-01-13T08:56:06.044&confidence=94.52&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:55:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99485T6
+    [time] => 2026-01-13T08:56:06.044
+    [confidence] => 94.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99485T6&time=2026-01-13T08:56:06.044&confidence=94.52&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99485T6
+
+
+=== 2026-01-13 08:55:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:14.233
+    [confidence] => 80.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:14.233&confidence=80.09&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:55:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:14.233
+    [confidence] => 80.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:14.233&confidence=80.09&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T6
+
+
+=== 2026-01-13 08:56:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:21.789
+    [confidence] => 82.19
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:21.789&confidence=82.19&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:56:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:21.789
+    [confidence] => 82.19
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:21.789&confidence=82.19&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T6
+
+
+=== 2026-01-13 08:56:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:29.150
+    [confidence] => 80.98
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:29.150&confidence=80.98&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:56:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:29.150
+    [confidence] => 80.98
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:29.150&confidence=80.98&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T6
+
+
+=== 2026-01-13 08:56:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:32.964
+    [confidence] => 80.03
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:32.964&confidence=80.03&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:56:15 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:32.964
+    [confidence] => 80.03
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:32.964&confidence=80.03&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T6
+
+
+=== 2026-01-13 08:56:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:34.031
+    [confidence] => 80.72
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:34.031&confidence=80.72&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:56:16 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T6
+    [time] => 2026-01-13T08:56:34.031
+    [confidence] => 80.72
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T6&time=2026-01-13T08:56:34.031&confidence=80.72&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T6
+
+
+=== 2026-01-13 08:56:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T5
+    [time] => 2026-01-13T08:56:42.023
+    [confidence] => 80.01
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T5&time=2026-01-13T08:56:42.023&confidence=80.01&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 08:56:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 99465T5
+    [time] => 2026-01-13T08:56:42.023
+    [confidence] => 80.01
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=99465T5&time=2026-01-13T08:56:42.023&confidence=80.01&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 99465T5
+
+
+=== 2026-01-13 09:01:47 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 61977B72
+    [time] => 2026-01-13T09:02:06.028
+    [confidence] => 82.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=61977B72&time=2026-01-13T09:02:06.028&confidence=82.39&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:01:47 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 61977B72
+    [time] => 2026-01-13T09:02:06.028
+    [confidence] => 82.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=61977B72&time=2026-01-13T09:02:06.028&confidence=82.39&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 61977B72
+
+
+=== 2026-01-13 09:08:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 56976B72
+    [time] => 2026-01-13T09:08:54.943
+    [confidence] => 88.61
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=56976B72&time=2026-01-13T09:08:54.943&confidence=88.61&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:08:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 56976B72
+    [time] => 2026-01-13T09:08:54.943
+    [confidence] => 88.61
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=56976B72&time=2026-01-13T09:08:54.943&confidence=88.61&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 56976B72
+
+
+=== 2026-01-13 09:17:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8066A5
+    [time] => 2026-01-13T09:17:26.272
+    [confidence] => 85.65
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8066A5&time=2026-01-13T09:17:26.272&confidence=85.65&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8066A5
+    [time] => 2026-01-13T09:17:26.272
+    [confidence] => 85.65
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8066A5&time=2026-01-13T09:17:26.272&confidence=85.65&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8066A5
+
+
+=== 2026-01-13 09:17:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:29.760
+    [confidence] => 81.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:29.760&confidence=81.31&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:29.760
+    [confidence] => 81.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:29.760&confidence=81.31&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:13 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 065A5
+    [time] => 2026-01-13T09:17:30.922
+    [confidence] => 84.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=065A5&time=2026-01-13T09:17:30.922&confidence=84.39&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:13 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 065A5
+    [time] => 2026-01-13T09:17:30.922
+    [confidence] => 84.39
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=065A5&time=2026-01-13T09:17:30.922&confidence=84.39&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 065A5
+
+
+=== 2026-01-13 09:17:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 766A55
+    [time] => 2026-01-13T09:17:36.146
+    [confidence] => 87.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=766A55&time=2026-01-13T09:17:36.146&confidence=87.53&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 766A55
+    [time] => 2026-01-13T09:17:36.146
+    [confidence] => 87.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=766A55&time=2026-01-13T09:17:36.146&confidence=87.53&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 766A55
+
+
+=== 2026-01-13 09:17:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:37.592
+    [confidence] => 87.25
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:37.592&confidence=87.25&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:37.592
+    [confidence] => 87.25
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:37.592&confidence=87.25&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:40.621
+    [confidence] => 82.66
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:40.621&confidence=82.66&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:40.621
+    [confidence] => 82.66
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:40.621&confidence=82.66&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:42.964
+    [confidence] => 82.69
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:42.964&confidence=82.69&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:24 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:42.964
+    [confidence] => 82.69
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:42.964&confidence=82.69&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:52.947
+    [confidence] => 85.60
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:52.947&confidence=85.60&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:52.947
+    [confidence] => 85.60
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:52.947&confidence=85.60&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:54.848
+    [confidence] => 80.38
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:54.848&confidence=80.38&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:54.848
+    [confidence] => 80.38
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:54.848&confidence=80.38&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:39 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:56.966
+    [confidence] => 85.93
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:56.966&confidence=85.93&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:39 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:56.966
+    [confidence] => 85.93
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:56.966&confidence=85.93&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:58.506
+    [confidence] => 85.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:58.506&confidence=85.52&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:17:58.506
+    [confidence] => 85.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:17:58.506&confidence=85.52&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:00.137
+    [confidence] => 85.13
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:00.137&confidence=85.13&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:00.137
+    [confidence] => 85.13
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:00.137&confidence=85.13&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:46 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:03.956
+    [confidence] => 83.05
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:03.956&confidence=83.05&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:46 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:03.956
+    [confidence] => 83.05
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:03.956&confidence=83.05&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:17:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:06.902
+    [confidence] => 84.26
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:06.902&confidence=84.26&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:17:48 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:06.902
+    [confidence] => 84.26
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:06.902&confidence=84.26&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:19.484
+    [confidence] => 84.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:19.484&confidence=84.75&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:19.484
+    [confidence] => 84.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:19.484&confidence=84.75&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8766A55
+
+
+=== 2026-01-13 09:18:08 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:26.777
+    [confidence] => 83.03
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:26.777&confidence=83.03&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:08 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:26.777
+    [confidence] => 83.03
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:26.777&confidence=83.03&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:29.544
+    [confidence] => 81.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:29.544&confidence=81.53&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:29.544
+    [confidence] => 81.53
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:29.544&confidence=81.53&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8766A55
+
+
+=== 2026-01-13 09:18:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8176A55
+    [time] => 2026-01-13T09:18:35.116
+    [confidence] => 80.59
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8176A55&time=2026-01-13T09:18:35.116&confidence=80.59&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:17 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8176A55
+    [time] => 2026-01-13T09:18:35.116
+    [confidence] => 80.59
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8176A55&time=2026-01-13T09:18:35.116&confidence=80.59&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8176A55
+
+
+=== 2026-01-13 09:18:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:39.072
+    [confidence] => 83.77
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:39.072&confidence=83.77&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:20 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:18:39.072
+    [confidence] => 83.77
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:18:39.072&confidence=83.77&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8766A55
+
+
+=== 2026-01-13 09:18:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:41.735
+    [confidence] => 86.91
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:41.735&confidence=86.91&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:23 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:41.735
+    [confidence] => 86.91
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:41.735&confidence=86.91&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:52.144
+    [confidence] => 85.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:52.144&confidence=85.16&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:52.144
+    [confidence] => 85.16
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:52.144&confidence=85.16&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:53.850
+    [confidence] => 83.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:53.850&confidence=83.75&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:35 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:53.850
+    [confidence] => 83.75
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:53.850&confidence=83.75&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:55.357
+    [confidence] => 80.43
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:55.357&confidence=80.43&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:55.357
+    [confidence] => 80.43
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:55.357&confidence=80.43&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:58.416
+    [confidence] => 81.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:58.416&confidence=81.23&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:18:58.416
+    [confidence] => 81.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:18:58.416&confidence=81.23&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:19:00.384
+    [confidence] => 81.70
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:19:00.384&confidence=81.70&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:19:00.384
+    [confidence] => 81.70
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:19:00.384&confidence=81.70&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:18:45 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1766A55
+    [time] => 2026-01-13T09:19:03.430
+    [confidence] => 81.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1766A55&time=2026-01-13T09:19:03.430&confidence=81.31&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:18:45 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1766A55
+    [time] => 2026-01-13T09:19:03.430
+    [confidence] => 81.31
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1766A55&time=2026-01-13T09:19:03.430&confidence=81.31&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 1766A55
+
+
+=== 2026-01-13 09:19:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1766A55
+    [time] => 2026-01-13T09:19:18.494
+    [confidence] => 84.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1766A55&time=2026-01-13T09:19:18.494&confidence=84.23&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:19:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 1766A55
+    [time] => 2026-01-13T09:19:18.494
+    [confidence] => 84.23
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=1766A55&time=2026-01-13T09:19:18.494&confidence=84.23&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 1766A55
+
+
+=== 2026-01-13 09:19:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:19:23.482
+    [confidence] => 81.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:19:23.482&confidence=81.02&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:19:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T09:19:23.482
+    [confidence] => 81.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T09:19:23.482&confidence=81.02&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 09:19:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:19:30.251
+    [confidence] => 80.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:19:30.251&confidence=80.45&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:19:11 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:19:30.251
+    [confidence] => 80.45
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:19:30.251&confidence=80.45&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8766A55
+
+
+=== 2026-01-13 09:19:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:19:32.360
+    [confidence] => 80.35
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:19:32.360&confidence=80.35&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:19:14 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 8766A55
+    [time] => 2026-01-13T09:19:32.360
+    [confidence] => 80.35
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=8766A55&time=2026-01-13T09:19:32.360&confidence=80.35&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 8766A55
+
+
+=== 2026-01-13 09:23:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 71905D8
+    [time] => 2026-01-13T09:23:52.481
+    [confidence] => 87.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=71905D8&time=2026-01-13T09:23:52.481&confidence=87.09&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:23:34 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 71905D8
+    [time] => 2026-01-13T09:23:52.481
+    [confidence] => 87.09
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=71905D8&time=2026-01-13T09:23:52.481&confidence=87.09&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 71905D8
+
+
+=== 2026-01-13 09:23:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 71905D6
+    [time] => 2026-01-13T09:23:54.697
+    [confidence] => 82.62
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=71905D6&time=2026-01-13T09:23:54.697&confidence=82.62&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:23:36 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 71905D6
+    [time] => 2026-01-13T09:23:54.697
+    [confidence] => 82.62
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=71905D6&time=2026-01-13T09:23:54.697&confidence=82.62&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 71905D6
+
+
+=== 2026-01-13 09:23:46 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 7905D8
+    [time] => 2026-01-13T09:24:04.496
+    [confidence] => 80.86
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=7905D8&time=2026-01-13T09:24:04.496&confidence=80.86&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:23:46 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 7905D8
+    [time] => 2026-01-13T09:24:04.496
+    [confidence] => 80.86
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=7905D8&time=2026-01-13T09:24:04.496&confidence=80.86&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 7905D8
+
+
+=== 2026-01-13 09:56:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 74135A4
+    [time] => 2026-01-13T09:56:58.675
+    [confidence] => 99.90
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=74135A4&time=2026-01-13T09:56:58.675&confidence=99.90&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:56:40 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 74135A4
+    [time] => 2026-01-13T09:56:58.675
+    [confidence] => 99.90
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=74135A4&time=2026-01-13T09:56:58.675&confidence=99.90&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 74135A4
+
+
+=== 2026-01-13 09:56:44 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 74354
+    [time] => 2026-01-13T09:57:03.567
+    [confidence] => 80.36
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=74354&time=2026-01-13T09:57:03.567&confidence=80.36&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 09:56:44 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 74354
+    [time] => 2026-01-13T09:57:03.567
+    [confidence] => 80.36
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=74354&time=2026-01-13T09:57:03.567&confidence=80.36&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 74354
+
+
+=== 2026-01-13 10:03:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T10:03:48.097
+    [confidence] => 81.51
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T10:03:48.097&confidence=81.51&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:03:30 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 81766A55
+    [time] => 2026-01-13T10:03:48.097
+    [confidence] => 81.51
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=81766A55&time=2026-01-13T10:03:48.097&confidence=81.51&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 81766A55
+
+
+=== 2026-01-13 10:06:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:06:56.050
+    [confidence] => 91.13
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:06:56.050&confidence=91.13&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:06:37 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:06:56.050
+    [confidence] => 91.13
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:06:56.050&confidence=91.13&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A3
+
+
+=== 2026-01-13 10:06:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:00.655
+    [confidence] => 81.06
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:00.655&confidence=81.06&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:06:42 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:00.655
+    [confidence] => 81.06
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:00.655&confidence=81.06&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A3
+
+
+=== 2026-01-13 10:06:45 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:03.844
+    [confidence] => 83.48
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:03.844&confidence=83.48&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:06:45 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:03.844
+    [confidence] => 83.48
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:03.844&confidence=83.48&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A3
+
+
+=== 2026-01-13 10:06:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:14.630
+    [confidence] => 90.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:14.630&confidence=90.52&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:06:56 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:14.630
+    [confidence] => 90.52
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:14.630&confidence=90.52&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A0
+
+
+=== 2026-01-13 10:07:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:18.213
+    [confidence] => 91.17
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:18.213&confidence=91.17&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:07:00 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:18.213
+    [confidence] => 91.17
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:18.213&confidence=91.17&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A0
+
+
+=== 2026-01-13 10:07:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:22.246
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:22.246&confidence=90.40&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:07:04 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:22.246
+    [confidence] => 90.40
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:22.246&confidence=90.40&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A0
+
+
+=== 2026-01-13 10:07:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:23.474
+    [confidence] => 84.80
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:23.474&confidence=84.80&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:07:05 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:23.474
+    [confidence] => 84.80
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:23.474&confidence=84.80&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A3
+
+
+=== 2026-01-13 10:07:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:25.596
+    [confidence] => 81.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:25.596&confidence=81.02&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:07:07 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A3
+    [time] => 2026-01-13T10:07:25.596
+    [confidence] => 81.02
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A3&time=2026-01-13T10:07:25.596&confidence=81.02&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A3
+
+
+=== 2026-01-13 10:07:09 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:26.808
+    [confidence] => 87.87
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:26.808&confidence=87.87&lane=No Lane&camera=1  
+
+
+=== 2026-01-13 10:07:09 ===
+Method: POST
+GET: Array
+(
+)
+
+POST: Array
+(
+    [plate] => 94226A0
+    [time] => 2026-01-13T10:07:26.808
+    [confidence] => 87.87
+    [lane] => No Lane
+    [camera] => 1  
+)
+
+Raw Input: plate=94226A0&time=2026-01-13T10:07:26.808&confidence=87.87&lane=No Lane&camera=1  
+SUCCESS: Plate saved: 94226A0

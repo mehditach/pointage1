@@ -1,0 +1,94 @@
+    .widget-user-2 .widget-user-header {
+        border-top-left-radius: .25rem;
+        border-top-right-radius: .25rem;
+        padding: 1rem;
+    }
+    .bg-warning, .bg-warning>a {
+        color: #1f2d3d!important;
+    }
+    .widget-user-2 .widget-user-image>img {
+        float: left;
+        height: auto;
+        width: 65px;
+    }
+    .elevation-2 {
+        box-shadow: 0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23)!important;
+    }
+    .img-circle {
+        border-radius: 50%;
+    }
+    .widget-user-2 .widget-user-desc, .widget-user-2 .widget-user-username {
+        margin-left: 75px;
+    }
+    .widget-user-2 .widget-user-username {
+        font-size: 25px;
+        font-weight: 300;
+        margin-bottom: 5px;
+        margin-top: 5px;
+    }
+    .widget-user-2 .widget-user-desc, .widget-user-2 .widget-user-username {
+        margin-left: 75px;
+    }
+
+    .widget-user-2 .widget-user-desc {
+        margin-top: 0;
+    }
+    .badge {
+        display: inline-block;
+        padding: 7px 10px;
+        font-size: 80%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25rem;
+        transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    }
+    .color_button {
+        padding: 5px 20px;
+        margin: 0px 5px 6px 5px
+    }
+    .item-view {
+        padding: 8px;
+    }
+    @media only screen and (max-width: 700px) {
+        .datepicker-here {
+            width: 287px;
+        }
+    }
+    .search-date{
+        display: flex;
+        justify-content: space-between;
+        margin: 0 0 44px 17px;
+    }
+    .item-view {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .table .thead-dark td {
+    color: #fff;
+    background-color: #343a40;
+    border-color: #454d55;
+    border: 1px solid gray;
+    vertical-align: inherit;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+table.dataTable tbody td {
+    padding: 0px 10px;
+    font-size: 16px;
+}
+table.dataTable tbody th {
+    /* padding: 16px 25px; */
+    font-size: 16px;
+    font-weight: bold !important;
+    }
+
+    @media print{
+            .table .thead-dark td {
+            color: #000;
+        }
+    }

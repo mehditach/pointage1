@@ -1,0 +1,4 @@
+[03-Mar-2021 09:40:57 UTC] PHP Parse error:  syntax error, unexpected '<', expecting end of file in /home/enowelco/zmony.koolapp.net/app/View/Layouts/default.ctp on line 17
+[03-Mar-2021 09:40:57 UTC] PHP Fatal error:  Exception thrown without a stack frame in Unknown on line 0
+[03-Mar-2021 12:09:26 UTC] PHP Parse error:  syntax error, unexpected '<', expecting end of file in /home/enowelco/zmony.koolapp.net/app/View/Layouts/default.ctp on line 18
+[03-Mar-2021 12:09:26 UTC] PHP Fatal error:  Exception thrown without a stack frame in Unknown on line 0
