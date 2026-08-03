@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `CNSS` VARCHAR(255) NULL,
   `type` VARCHAR(255) NULL,
   `type_contrat` VARCHAR(255) NULL,
-  `archive` INT NULL,
+  `archive` INT NULL DEFAULT 1,
   `supervisor` INT NULL,
   `departement_id` INT NULL,
   `id_level` INT NULL,
