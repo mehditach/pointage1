@@ -1317,7 +1317,7 @@ class UsersController extends AppController
 
                     // --- 2) n9sm "dates": li >=21h n7arrouhom mn LEFT l RIGHT
                     $split = function ($s) {
-                        return array_values(array_filter(array_map('trim', explode('||', (string) $s))));
+                        return array_values(array_filter(array_map('trim', explode('||', (string) $s)), 'strlen'));
                     };
                     $join = function ($a) {
                         return implode('||', $a);
@@ -1325,20 +1325,29 @@ class UsersController extends AppController
 
                     $leftDates = $split($rows[$idx[$L]]['dates'] ?? '');
                     $rightDates = $split($rows[$idx[$R]]['dates'] ?? '');
+                    $leftEtats = $split($rows[$idx[$L]]['dates_etat'] ?? '');
+                    $rightEtats = $split($rows[$idx[$R]]['dates_etat'] ?? '');
 
                     $keepL = [];
                     $toR = [];
-                    foreach ($leftDates as $t) {
+                    $keepLEtat = [];
+                    $toREtat = [];
+                    foreach ($leftDates as $di => $t) {
                         $h = (int) substr($t, 0, 2);
+                        $e = isset($leftEtats[$di]) ? $leftEtats[$di] : '';
                         if ($h >= 21 || $h === 0) { // 21h-23h (w 00h edge)
                             $toR[] = $t;
+                            $toREtat[] = $e;
                         } else {
                             $keepL[] = $t;
+                            $keepLEtat[] = $e;
                         }
                     }
                     if (!empty($toR)) {
                         $rows[$idx[$L]]['dates'] = $join($keepL);
                         $rows[$idx[$R]]['dates'] = $join(array_merge($toR, $rightDates));
+                        $rows[$idx[$L]]['dates_etat'] = $join($keepLEtat);
+                        $rows[$idx[$R]]['dates_etat'] = $join(array_merge($toREtat, $rightEtats));
                     }
 
                     // ghi pair wa7ed f nhar
@@ -2383,7 +2392,7 @@ class UsersController extends AppController
             )
         ));
 
-        // ============ Build shifts — ignore etat. Same-day pairs first, then evening→morning (N) ============
+        // ============ Build shifts — ignore etat for pairing, but keep etat for display colors ============
         $DEDUP_SECONDS = 180;
         $MAX_NIGHT_GAP = 16 * 3600;
         $rawByUser = [];
@@ -2391,11 +2400,12 @@ class UsersController extends AppController
             $uid = (int)$p['Pointage']['user_id'];
             $rawByUser[$uid][] = [
                 'datetime' => $p['Pointage']['date'],
+                'etat'     => (int)$p['Pointage']['etat'],
                 'ip'       => $p['Pointage']['ip'] ?? ''
             ];
         }
 
-        // shiftsByUser[uid][date] = ['in' => 'HH:MM:SS', 'out' => 'HH:MM:SS', 'dates' => 'HH:MM:SS||HH:MM:SS']
+        // shiftsByUser[uid][date] = ['in','out','dates','dates_etat']
         $shiftsByUser = [];
 
         foreach ($rawByUser as $uid => $pointages) {
@@ -2409,7 +2419,8 @@ class UsersController extends AppController
                     'datetime' => $ptg['datetime'],
                     'ts'       => $ts,
                     'date'     => date('Y-m-d', $ts),
-                    'time'     => date('H:i:s', $ts)
+                    'time'     => date('H:i:s', $ts),
+                    'etat'     => $ptg['etat']
                 ];
                 $lastTs = $ts;
             }
@@ -2427,9 +2438,10 @@ class UsersController extends AppController
                     $in  = $pts[$i];
                     $out = $pts[$i + 1];
                     $shiftsByUser[$uid][$in['date']] = [
-                        'in'    => $in['time'],
-                        'out'   => $out['time'],
-                        'dates' => $in['time'] . '||' . $out['time']
+                        'in'         => $in['time'],
+                        'out'        => $out['time'],
+                        'dates'      => $in['time'] . '||' . $out['time'],
+                        'dates_etat' => $in['etat'] . '||' . $out['etat']
                     ];
                     $i += 2;
                 }
@@ -2448,9 +2460,10 @@ class UsersController extends AppController
                     if ($isNightPair) {
                         if (!isset($shiftsByUser[$uid][$a['date']])) {
                             $shiftsByUser[$uid][$a['date']] = [
-                                'in'    => $a['time'],
-                                'out'   => $b['time'],
-                                'dates' => $a['time'] . '||' . $b['time']
+                                'in'         => $a['time'],
+                                'out'        => $b['time'],
+                                'dates'      => $a['time'] . '||' . $b['time'],
+                                'dates_etat' => $a['etat'] . '||' . $b['etat']
                             ];
                         }
                         $i += 2;
@@ -2459,9 +2472,10 @@ class UsersController extends AppController
                 }
                 if (!isset($shiftsByUser[$uid][$a['date']])) {
                     $shiftsByUser[$uid][$a['date']] = [
-                        'in'    => $a['time'],
-                        'out'   => '',
-                        'dates' => $a['time']
+                        'in'         => $a['time'],
+                        'out'        => '',
+                        'dates'      => $a['time'],
+                        'dates_etat' => (string)$a['etat']
                     ];
                 }
                 $i++;
@@ -2499,6 +2513,7 @@ class UsersController extends AppController
                 $etat["etat"]         = "";
                 $etat["late_in"]      = "";
                 $etat["dates"]        = "";
+                $etat["dates_etat"]   = "";
                 $etat["datesdisplay"] = "";
                 $etat["zone"]         = "";
                 $etat["type"]         = $planing["type"];
@@ -2539,8 +2554,9 @@ class UsersController extends AppController
                     $dates_str  = $shift['dates'];
 
                     if (!empty($entry_time)) {
-                        $etat["in"]    = $entry_time;
-                        $etat["dates"] = $dates_str;
+                        $etat["in"]         = $entry_time;
+                        $etat["dates"]      = $dates_str;
+                        $etat["dates_etat"] = isset($shift['dates_etat']) ? $shift['dates_etat'] : '';
 
                         // Calculate late_in
                         $diff_in        = $this->system_get_diff_hour($planing["heure_debut1"], $entry_time, 1);
