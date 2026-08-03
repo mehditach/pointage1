@@ -42,8 +42,12 @@
     background: #FFEFF1;
     color: #FE8794;
 }
+.dynamic_cls {
+    background: #e5e2ff;
+    color: #556be3;
+}
 
-.positive_cls, .nigative_cls {
+.positive_cls, .nigative_cls, .dynamic_cls {
     padding: 2px 7px;
     font-size: 14px;
     margin: 0px 3px;

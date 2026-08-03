@@ -428,6 +428,16 @@ if (isset($user["datauser"]["etat"])) {
                                         Heure travaille théorique <span class="float-right badge  bg-success"><?php echo $this->requestAction("parms/get_heure_from_min/" . $user["datauser"]['heure_travail_theorique']); ?></span>
                                     </a>
                                 </li>
+                                <li class="nav-item <?php echo $k++; ?>">
+                                    <a class="nav-link" style="display:block;">
+                                        Couleur pointage (etat)
+                                        <span class="float-right" style="margin-top:4px;">
+                                            <span class="positive_cls" style="font-size:11px;">IN (1)</span>
+                                            <span class="nigative_cls" style="font-size:11px;">OUT (0)</span>
+                                            <span class="dynamic_cls" style="font-size:11px;">Dyn (-1)</span>
+                                        </span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -577,11 +587,26 @@ if (isset($user["datauser"]["etat"])) {
                                 </td>
                                 <td><?php
                                     $dates = explode("||", $planing['dates']);
+                                    $etatsPunch = isset($planing['dates_etat'])
+                                        ? explode("||", $planing['dates_etat'])
+                                        : [];
                                     $i = 0;
                                     foreach ($dates as $d) {
-                                        $myclass = "positive_cls";
-                                        if ($i % 2 == 1)
-                                            $myclass = "nigative_cls";
+                                        if ($d === '' || $d === null) {
+                                            $i++;
+                                            continue;
+                                        }
+                                        $punchEtat = isset($etatsPunch[$i]) ? (int)$etatsPunch[$i] : null;
+                                        if ($punchEtat === 1) {
+                                            $myclass = "positive_cls"; // green = IN
+                                        } elseif ($punchEtat === 0) {
+                                            $myclass = "nigative_cls"; // red = OUT
+                                        } elseif ($punchEtat === -1) {
+                                            $myclass = "dynamic_cls"; // blue = dynamic
+                                        } else {
+                                            // fallback: position (odd/even)
+                                            $myclass = ($i % 2 == 1) ? "nigative_cls" : "positive_cls";
+                                        }
                                         $i++;
                                         echo "<span class='$myclass'>$d";
                                         if (AuthComponent::user("type") == "Admin")

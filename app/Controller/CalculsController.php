@@ -23,10 +23,11 @@ class CalculsController extends AppController
         $this->loadModel('Refplanning');
         $this->loadModel('Tache');
 
-        $date_debut      = '2026-07-20';
+        $date_debut      = '2026-08-03';
         $date_fin        = date("Y-m-d");
-        $date_debut_load = date('Y-m-d', strtotime($date_debut . ' -2 days'));
-        $date_fin_plus2  = date('Y-m-d', strtotime($date_fin . ' +0 days'));
+        $date_debut_load = date('Y-m-d', strtotime($date_debut . ' -2 days')) . ' 00:00:00';
+        // End of day — bare Y-m-d becomes 00:00:00 in MySQL and drops today's punches
+        $date_fin_plus2  = $date_fin . ' 23:59:59';
 
         // ============ Load only user IDs (lightweight) ============
         $this->User->recursive = -1;
