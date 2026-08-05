@@ -28,6 +28,11 @@
 		display: none !important;
 	}
 
+	/* Use colored ExcelJS export instead of DataTables plain Excel */
+	.buttons-excel {
+		display: none !important;
+	}
+
 	table.dataTable tbody td {
 		font-size: 11px;
 		color: inherit;
@@ -86,7 +91,10 @@
 	<!-- Title + Buttons -->
 	<div class="d-flex justify-content-between align-items-center mb-3">
 		<h3><?= h($title) ?></h3>
-		<div style="display:flex;gap:8px;">
+		<div style="display:flex;gap:8px;align-items:center;">
+			<button type="button" id="btn_export_excel" class="btn btn-success btn-sm">
+				📊 Export Excel (Coloré)
+			</button>
 			<button class="btn btn-primary btn-sm" data-toggle="collapse" data-target="#filterPanel">
 				🔍 Filtrer
 			</button>
@@ -412,74 +420,174 @@
 			$('#daterange_hidden').val(debut + ' / ' + fin);
 		});
 
-		// ✅ Export Excel
+		function normalizeColor(c) {
+			c = (c || '').trim();
+			if (!c || c === 'transparent' || c === 'inherit' || c === 'initial') return null;
+			if (c.charAt(0) === '#') {
+				var h = c.slice(1);
+				if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+				if (h.length === 8) h = h.slice(-6);
+				return h.toUpperCase();
+			}
+			var m = c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+			if (m) {
+				var alpha = c.match(/rgba?\([^)]*,\s*([\d.]+)\s*\)/i);
+				if (alpha && parseFloat(alpha[1]) === 0) return null;
+				return [m[1], m[2], m[3]].map(function(x) {
+					return ('0' + parseInt(x, 10).toString(16)).slice(-2);
+				}).join('').toUpperCase();
+			}
+			return null;
+		}
+
+		function isUselessBg(hex) {
+			if (!hex) return true;
+			// skip default / stripe whites
+			return ['FFFFFF', 'F8F9FA', 'F2F2F2', 'FAFAFA', 'EEEEEE', 'F5F5F5', '00000000'].indexOf(hex) !== -1;
+		}
+
+		function getCellStyle(el) {
+			var s = el.getAttribute('style') || '';
+			var bg = null;
+			var fg = null;
+			var bold = /font-weight\s*:\s*bold/i.test(s) || /bold/i.test(s);
+
+			var bgM = s.match(/background(?:-color)?\s*:\s*([^;]+)/i);
+			var fgM = s.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
+			if (bgM) bg = normalizeColor(bgM[1]);
+			if (fgM) fg = normalizeColor(fgM[1]);
+
+			// Group header rows: color is on <tr>, not <td>
+			if (isUselessBg(bg)) {
+				var tr = el.parentElement;
+				if (tr && tr.tagName === 'TR') {
+					var ts = tr.getAttribute('style') || '';
+					var tbg = ts.match(/background(?:-color)?\s*:\s*([^;]+)/i);
+					var tfg = ts.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
+					if (tbg) {
+						var nb = normalizeColor(tbg[1]);
+						if (!isUselessBg(nb)) bg = nb;
+					}
+					if (!fg && tfg) fg = normalizeColor(tfg[1]);
+					if (/bold/i.test(ts)) bold = true;
+				}
+			}
+
+			// Fallback: computed style (handles rgb())
+			if (isUselessBg(bg) || !fg) {
+				var cs = window.getComputedStyle(el);
+				if (isUselessBg(bg)) {
+					var cbg = normalizeColor(cs.backgroundColor);
+					if (!isUselessBg(cbg)) bg = cbg;
+				}
+				if (!fg) {
+					var cfg = normalizeColor(cs.color);
+					if (cfg && cfg !== '212529' && cfg !== '000000') fg = cfg;
+				}
+				if (parseInt(cs.fontWeight, 10) >= 600) bold = true;
+			}
+
+			if (isUselessBg(bg)) bg = null;
+			return { bg: bg, fg: fg, bold: bold };
+		}
+
+		function applyExcelStyle(cell, st) {
+			cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+			cell.border = {
+				top: { style: 'thin', color: { argb: 'FFB0B0B0' } },
+				left: { style: 'thin', color: { argb: 'FFB0B0B0' } },
+				bottom: { style: 'thin', color: { argb: 'FFB0B0B0' } },
+				right: { style: 'thin', color: { argb: 'FFB0B0B0' } }
+			};
+			if (st.bg) {
+				cell.fill = {
+					type: 'pattern',
+					pattern: 'solid',
+					fgColor: { argb: 'FF' + st.bg }
+				};
+			}
+			var font = { name: 'Calibri', size: 10 };
+			if (st.fg) font.color = { argb: 'FF' + st.fg };
+			if (st.bold) font.bold = true;
+			cell.font = font;
+		}
+
+		// ✅ Export Excel with same colors as the rapport
 		$('#btn_export_excel').on('click', async function() {
-			var workbook = new ExcelJS.Workbook();
-			var worksheet = workbook.addWorksheet('Rapport');
+			if (typeof ExcelJS === 'undefined') {
+				alert('ExcelJS non chargé. Rechargez la page.');
+				return;
+			}
 
-			var cols = [];
-			$('#colored_table thead tr th').each(function() {
-				cols.push({
-					header: $(this).text().trim(),
-					key: 'c' + cols.length,
-					width: 12
+			var $btn = $(this);
+			$btn.prop('disabled', true).text('⏳ Export...');
+
+			try {
+				var workbook = new ExcelJS.Workbook();
+				var worksheet = workbook.addWorksheet('Rapport');
+				var $table = $('#exemple');
+
+				// Header
+				var headerData = [];
+				var headerStyles = [];
+				$table.find('thead tr').first().find('th').each(function() {
+					headerData.push($(this).text().replace(/\s+/g, ' ').trim());
+					headerStyles.push(getCellStyle(this));
 				});
-			});
-			worksheet.columns = cols;
+				var headerRow = worksheet.addRow(headerData);
+				headerRow.eachCell(function(cell, col) {
+					var st = headerStyles[col - 1] || {};
+					if (!st.bg) st.bg = '343A40';
+					if (!st.fg) st.fg = 'FFFFFF';
+					st.bold = true;
+					applyExcelStyle(cell, st);
+				});
+				headerRow.height = 28;
 
-			$('#colored_table tbody tr').each(function() {
-				var rowData = [];
-				var styles = [];
-				$(this).find('td').each(function() {
-					rowData.push($(this).text().trim());
-					var s = $(this).attr('style') || '';
-					var bgM = s.match(/background\s*:\s*([^;]+)/i) || s.match(/background-color\s*:\s*([^;]+)/i);
-					var fgM = s.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
-					var bold = s.indexOf('bold') !== -1;
-					styles.push({
-						bg: bgM ? bgM[1].trim().replace('#', '').toUpperCase() : null,
-						fg: fgM ? fgM[1].trim().replace('#', '').toUpperCase() : null,
-						bold: bold
+				// Body
+				$table.find('tbody tr').each(function() {
+					var rowData = [];
+					var styles = [];
+					$(this).children('td').each(function() {
+						rowData.push($(this).text().replace(/\s+/g, ' ').trim());
+						styles.push(getCellStyle(this));
+					});
+					if (!rowData.length) return;
+
+					var excelRow = worksheet.addRow(rowData);
+					excelRow.eachCell(function(cell, col) {
+						applyExcelStyle(cell, styles[col - 1] || {});
 					});
 				});
 
-				var excelRow = worksheet.addRow(rowData);
-				excelRow.eachCell(function(cell, col) {
-					var st = styles[col - 1];
-					if (st.bg) cell.fill = {
-						type: 'pattern',
-						pattern: 'solid',
-						fgColor: {
-							argb: 'FF' + st.bg
-						}
-					};
-					if (st.fg) cell.font = {
-						color: {
-							argb: 'FF' + st.fg
-						},
-						bold: st.bold
-					};
-					else if (st.bold) cell.font = {
-						bold: true
-					};
+				// Column widths
+				worksheet.columns.forEach(function(col, i) {
+					col.width = (i < 5) ? 16 : 8;
 				});
-			});
+				if (worksheet.getColumn(1)) worksheet.getColumn(1).width = 22;
+				if (worksheet.getColumn(4)) worksheet.getColumn(4).width = 14;
 
-			var title = '<?php echo addslashes($title); ?>';
-			var buffer = await workbook.xlsx.writeBuffer();
-			var blob = new Blob([buffer], {
-				type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-			});
-			var url = URL.createObjectURL(blob);
-			var a = document.createElement('a');
-			a.href = url;
-			a.download = title + '.xlsx';
-			document.body.appendChild(a);
-			a.click();
-			setTimeout(function() {
-				document.body.removeChild(a);
-				URL.revokeObjectURL(url);
-			}, 100);
+				var title = <?php echo json_encode($title); ?>;
+				var buffer = await workbook.xlsx.writeBuffer();
+				var blob = new Blob([buffer], {
+					type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+				});
+				var url = URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = title + '.xlsx';
+				document.body.appendChild(a);
+				a.click();
+				setTimeout(function() {
+					document.body.removeChild(a);
+					URL.revokeObjectURL(url);
+				}, 100);
+			} catch (err) {
+				console.error(err);
+				alert('Erreur export Excel: ' + (err.message || err));
+			} finally {
+				$btn.prop('disabled', false).text('📊 Export Excel (Coloré)');
+			}
 		});
 
 	});

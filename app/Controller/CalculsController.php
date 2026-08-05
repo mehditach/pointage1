@@ -3,7 +3,7 @@ App::uses('AppController', 'Controller');
 
 class CalculsController extends AppController
 {
-   function calculs()
+    function calculs()
     {
         set_time_limit(0);
         ini_set('memory_limit', '1024M');
@@ -23,8 +23,8 @@ class CalculsController extends AppController
         $this->loadModel('Refplanning');
         $this->loadModel('Tache');
 
-        $date_debut      = '2026-08-03';
-        $date_fin        = date("Y-m-d");
+        $date_debut = date('Y-m-d', strtotime('-3 days')); // today + 3 days before = 3 days
+        $date_fin   = date('Y-m-d');
         $date_debut_load = date('Y-m-d', strtotime($date_debut . ' -2 days')) . ' 00:00:00';
         // End of day — bare Y-m-d becomes 00:00:00 in MySQL and drops today's punches
         $date_fin_plus2  = $date_fin . ' 23:59:59';
