@@ -216,17 +216,12 @@
 				$globalGrand       = 0;
 				$globalExcessGrand = 0;
 
-				$usersCount = count($usersView);
-				$uIdx       = 0;
-
 				$prevSociete  = null;
 				$prevChantier = null;
 				$prevSection  = null;
 
 				foreach ($usersView as $u):
 					$uid  = (int)$u['User']['id'];
-					$dept = isset($departements[$u['User']['departement_id']])
-						? trim($departements[$u['User']['departement_id']]) : '-';
 
 					$totalMinutes = 0;
 					$totalExcess  = 0;
@@ -342,33 +337,7 @@
 						<?php endforeach; ?>
 					</tr>
 
-					<?php
-					$nextDept = null;
-					if ($uIdx + 1 < $usersCount) {
-						$nu = $usersView[$uIdx + 1];
-						$nextDept = isset($departements[$nu['User']['departement_id']])
-							? trim($departements[$nu['User']['departement_id']]) : '-';
-					}
-					$endOfDept = ($nextDept !== $dept);
-					if ($endOfDept):
-					?>
-						<tr style="background:#65b8ff;color:#fff;font-weight:bold;font-size:11px">
-							<td style="font-size:11px"><?php echo h($dept); ?> — TOTAL</td>
-							<td>--</td>
-							<td>--</td>
-							<td>--</td>
-							<td>--</td>
-							<?php for ($i = 0; $i <= $days; $i++) echo "<td>--</td>"; ?>
-							<td>--</td>
-							<td>--</td>
-							<?php foreach ($TYPERH_FOR_REPORT as $ty): ?><td>--</td><?php endforeach; ?>
-						</tr>
-					<?php endif; ?>
-
-				<?php
-					$uIdx++;
-				endforeach;
-				?>
+				<?php endforeach; ?>
 
 				<!-- GLOBAL TOTAL -->
 				<tr style="background:#2c3e50;color:#fff;font-weight:bold;font-size:11px">
