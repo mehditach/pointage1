@@ -71,7 +71,23 @@ class StatsController extends AppController
         $filter_section   = isset($_POST['section_id'])     && $_POST['section_id']     !== '' ? (int)$_POST['section_id']     : null;
         $filter_dept      = isset($_POST['departement_id']) && $_POST['departement_id'] !== '' ? (int)$_POST['departement_id'] : null;
         $filter_poste     = isset($_POST['poste_id'])       && $_POST['poste_id']       !== '' ? (int)$_POST['poste_id']       : null;
-        $filter_categorie = isset($_POST['categorie_id'])   && $_POST['categorie_id']   !== '' ? (int)$_POST['categorie_id']   : null;
+
+        // Catégorie: by default HORAIRE; empty on POST = Tous
+        if ($this->request->is('post')) {
+            $filter_categorie = isset($_POST['categorie_id']) && $_POST['categorie_id'] !== ''
+                ? (int)$_POST['categorie_id']
+                : null;
+        } else {
+            $this->loadModel('Categorie');
+            $horaire = $this->Categorie->find('first', [
+                'fields' => ['Categorie.id'],
+                'conditions' => ['Categorie.categorite' => 'HORAIRE'],
+                'recursive' => -1
+            ]);
+            $filter_categorie = !empty($horaire['Categorie']['id'])
+                ? (int)$horaire['Categorie']['id']
+                : null;
+        }
 
         // ============ Users ============
         $conditions = [
@@ -286,6 +302,29 @@ class StatsController extends AppController
             return strcmp(strtoupper($a['User']['name']), strtoupper($b['User']['name']));
         });
 
+        // ============ Heures_sup (period totals from heursups) ============
+        $heuresSupByUser = [];
+        if (!empty($userIds)) {
+            $this->loadModel('Heursup');
+            $hsRows = $this->Heursup->find('all', [
+                'fields' => ['Heursup.user_id', 'Heursup.heures'],
+                'conditions' => [
+                    'Heursup.user_id' => $userIds,
+                    'Heursup.date_debut' => $date_debut,
+                    'Heursup.date_fin' => $date_fin,
+                ],
+                'recursive' => -1
+            ]);
+            foreach ($hsRows as $hs) {
+                $huid = (int)$hs['Heursup']['user_id'];
+                if (!isset($heuresSupByUser[$huid])) {
+                    $heuresSupByUser[$huid] = 0;
+                }
+                $heuresSupByUser[$huid] += (float)$hs['Heursup']['heures'];
+            }
+            unset($hsRows);
+        }
+
         // ============ Dropdown options ============
         $societes    = $this->User->Societe->find('list',    ['fields' => ['id', 'nom']]);
         $chantiers   = $this->User->Chantier->find('list',   ['fields' => ['id', 'nom']]);
@@ -318,7 +357,8 @@ class StatsController extends AppController
             'filter_categorie',
             'todayPointages',
             'dayPointages',
-            'dayPlannings'
+            'dayPlannings',
+            'heuresSupByUser'
         ));
     }
 

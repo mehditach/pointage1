@@ -179,7 +179,7 @@
 
                 </li> -->
                 <li>
-                    <a class="pad" href="/pointage/calculs/calculs">Générer</a>
+                    <a class="pad" href="#" id="btn_generer_calculs">Générer</a>
                 </li>
 
                 <li style="float: right;">
@@ -323,6 +323,7 @@
                             <a href="<?php echo $this->Html->url(array('controller' => "stats", "action" => "statpresence")); ?>">Présences et absences <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "stats", "action" => "rapport_jour")); ?>">Heurs prolongées <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "taches", "action" => "index")); ?>">Taches <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
+                            <a href="<?php echo $this->Html->url(array('controller' => "heursups", "action" => "index")); ?>">Heures_sup <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "poste_nuits", "action" => "index")); ?>">
                                 Postes Nuit <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i>
                             </a>
@@ -1491,6 +1492,131 @@
                     .replace(/'/g, '&apos;');
             }
         });
+    </script>
+
+    <!-- Générer progress overlay -->
+    <div id="generer_overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);align-items:center;justify-content:center;">
+        <div style="background:#fff;border-radius:12px;padding:28px 32px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center;font-family:inherit;">
+            <div style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:6px;">Génération en cours</div>
+            <div id="generer_phase" style="font-size:13px;color:#64748b;margin-bottom:16px;">Préparation…</div>
+            <div style="height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:10px;">
+                <div id="generer_bar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width .25s ease;"></div>
+            </div>
+            <div id="generer_stats" style="font-size:14px;font-weight:600;color:#1e293b;">Users 0/0 (0%)</div>
+            <div id="generer_timer" style="font-size:12px;color:#94a3b8;margin-top:8px;">00:00</div>
+            <div id="generer_error" style="display:none;margin-top:12px;color:#dc2626;font-size:13px;"></div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        var overlay = document.getElementById('generer_overlay');
+        var phaseEl = document.getElementById('generer_phase');
+        var barEl = document.getElementById('generer_bar');
+        var statsEl = document.getElementById('generer_stats');
+        var timerEl = document.getElementById('generer_timer');
+        var errEl = document.getElementById('generer_error');
+        var running = false;
+        var timerInt = null;
+        var startedAt = 0;
+
+        var urlInit = <?php echo json_encode($this->Html->url(['controller' => 'calculs', 'action' => 'progress_init'])); ?>;
+        var urlBatch = <?php echo json_encode($this->Html->url(['controller' => 'calculs', 'action' => 'progress_batch'])); ?>;
+
+        function fmtTime(sec) {
+            var m = Math.floor(sec / 60);
+            var s = sec % 60;
+            return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function setProgress(done, total, percent) {
+            barEl.style.width = Math.max(0, Math.min(100, percent)) + '%';
+            statsEl.textContent = 'Users ' + done + '/' + total + ' (' + percent + '%)';
+        }
+
+        function showOverlay() {
+            errEl.style.display = 'none';
+            errEl.textContent = '';
+            phaseEl.textContent = 'Mise à jour du planning…';
+            setProgress(0, 0, 0);
+            overlay.style.display = 'flex';
+            startedAt = Date.now();
+            if (timerInt) clearInterval(timerInt);
+            timerInt = setInterval(function() {
+                timerEl.textContent = fmtTime(Math.floor((Date.now() - startedAt) / 1000));
+            }, 500);
+        }
+
+        function hideOverlaySoon() {
+            if (timerInt) clearInterval(timerInt);
+            setTimeout(function() {
+                overlay.style.display = 'none';
+                running = false;
+            }, 1200);
+        }
+
+        function postJson(url, data) {
+            return fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: Object.keys(data || {}).map(function(k) {
+                    return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]);
+                }).join('&'),
+                credentials: 'same-origin'
+            }).then(function(r) { return r.json(); });
+        }
+
+        function runBatches(offset, total) {
+            phaseEl.textContent = 'Calcul des heures…';
+            return postJson(urlBatch, { offset: offset }).then(function(res) {
+                if (!res || !res.success) {
+                    throw new Error((res && res.message) || 'Erreur batch');
+                }
+                setProgress(res.done, res.total, res.percent);
+                if (res.finished) {
+                    phaseEl.textContent = 'Terminé ✔';
+                    setProgress(res.total, res.total, 100);
+                    hideOverlaySoon();
+                    return;
+                }
+                return runBatches(res.next_offset, res.total);
+            });
+        }
+
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest ? e.target.closest('#btn_generer_calculs') : null;
+            if (!a) return;
+            e.preventDefault();
+            if (running) return;
+            running = true;
+            showOverlay();
+
+            postJson(urlInit, {})
+                .then(function(res) {
+                    if (!res || !res.success) {
+                        throw new Error((res && res.message) || 'Erreur initialisation');
+                    }
+                    phaseEl.textContent = 'Calcul des heures…';
+                    setProgress(0, res.total, 0);
+                    if (!res.total) {
+                        phaseEl.textContent = 'Aucun utilisateur';
+                        setProgress(0, 0, 100);
+                        hideOverlaySoon();
+                        return;
+                    }
+                    return runBatches(0, res.total);
+                })
+                .catch(function(err) {
+                    phaseEl.textContent = 'Erreur';
+                    errEl.style.display = 'block';
+                    errEl.textContent = err.message || String(err);
+                    running = false;
+                    if (timerInt) clearInterval(timerInt);
+                });
+        });
+    })();
     </script>
 
 </body>
