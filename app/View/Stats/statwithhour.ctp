@@ -1,5 +1,7 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
 <style>
 	table.dataTable thead th {
@@ -94,6 +96,9 @@
 		<div style="display:flex;gap:8px;align-items:center;">
 			<button type="button" id="btn_export_excel" class="btn btn-success btn-sm">
 				📊 Export Excel (Coloré)
+			</button>
+			<button type="button" id="btn_export_pdf" class="btn btn-danger btn-sm">
+				📄 Export PDF
 			</button>
 			<button class="btn btn-primary btn-sm" data-toggle="collapse" data-target="#filterPanel">
 				🔍 Filtrer
@@ -193,12 +198,13 @@
 					for ($i = 0; $i <= $days; $i++) {
 						$d         = date('Y-m-d', strtotime($date_debut . " +$i days"));
 						$jourLabel = $jours[date('D', strtotime($d))];
-						$thStyle   = (date('D', strtotime($d)) === 'Sun') ? "background:#e74c3c;color:#fff;" : "";
+						$thStyle   = (date('D', strtotime($d)) === 'Sun') ? "background:rgb(153,180,5);color:#fff;" : "";
 						echo "<th style='$thStyle'>" . date('d', strtotime($d)) . "<br>" . $jourLabel . "</th>";
 					}
 					?>
-					<th>Total (h)</th>
-					<th>Excess (h)</th>
+					<th>Total Normal</th>
+					<th>Heures_sup</th>
+					<th>Total global</th>
 					<?php foreach ($TYPERH_FOR_REPORT as $ty): ?>
 						<th><?php echo h($ty['name']); ?></th>
 					<?php endforeach; ?>
@@ -207,17 +213,19 @@
 
 			<tbody>
 				<?php
-				$GREEN = '#03ae4d';
+				if (!isset($heuresSupByUser) || !is_array($heuresSupByUser)) {
+					$heuresSupByUser = [];
+				}
+				$GREEN = '#01b44fbd';
 				$LEMON = '#fff7cc';
 				$GREY  = '#7f7f80';
+				$ABS   = '#bf0c0c96';
 				$today = date('Y-m-d');
 
 				$globalTotals      = array_fill(0, $days + 1, 0);
 				$globalGrand       = 0;
-				$globalExcessGrand = 0;
-
-				$usersCount = count($usersView);
-				$uIdx       = 0;
+				$globalHeuresSup   = 0;
+				$globalTotalGlobal = 0;
 
 				$prevSociete  = null;
 				$prevChantier = null;
@@ -225,11 +233,12 @@
 
 				foreach ($usersView as $u):
 					$uid  = (int)$u['User']['id'];
-					$dept = isset($departements[$u['User']['departement_id']])
-						? trim($departements[$u['User']['departement_id']]) : '-';
 
 					$totalMinutes = 0;
-					$totalExcess  = 0;
+					$userHeuresSupMins = 0;
+					if (!empty($heuresSupByUser[$uid])) {
+						$userHeuresSupMins = (int)round(((float)$heuresSupByUser[$uid]) * 60);
+					}
 
 					$curSociete  = !empty($u['Societe']['nom'])  ? trim($u['Societe']['nom'])  : '-';
 					$curChantier = !empty($u['Chantier']['nom']) ? trim($u['Chantier']['nom']) : '-';
@@ -250,7 +259,7 @@
 						echo "<td style='border:none;'></td>";
 						echo "<td style='border:none;'></td>";
 						for ($j = 0; $j <= $days; $j++) echo "<td style='border:none;'></td>";
-						echo "<td style='border:none;'></td><td style='border:none;'></td>";
+						echo "<td style='border:none;'></td><td style='border:none;'></td><td style='border:none;'></td>";
 						foreach ($TYPERH_FOR_REPORT as $ty) echo "<td style='border:none;'></td>";
 						echo "</tr>";
 					}
@@ -272,7 +281,7 @@
 							$d    = date('Y-m-d', strtotime($date_debut . " +$i days"));
 							$data = isset($u['Etat'][$d][0]) ? $u['Etat'][$d][0] : null;
 							$isSun     = (date('D', strtotime($d)) === 'Sun');
-							$sunBorder = $isSun ? 'border-left:2px solid #e74c3c;border-right:2px solid #e74c3c;' : '';
+							$sunBorder = $isSun ? 'border-left:2px solid rgb(153,180,5);border-right:2px solid rgb(153,180,5);' : '';
 
 							$hasRealCalcul = ($data && is_array($data) && isset($data['heure_entree']) && $data['heure_entree'] !== null);
 							$hasAnyDayRecord = isset($dayPointages[$uid][$d]) || isset($dayPlannings[$uid][$d]);
@@ -300,18 +309,19 @@
 								$globalTotals[$i] += $mins;
 								$globalGrand      += $mins;
 
-								$dayExcess          = isset($data['excess_hours']) ? (int)$data['excess_hours'] : 0;
-								$totalExcess       += $dayExcess;
-								$globalExcessGrand += $dayExcess;
-
 								if ($mins > 0) {
 									echo "<td style='$bgStyle'>" . h($heures_str) . "</td>";
 								} elseif ($d === $today) {
 									echo "<td style='background:#ffc107;color:#000;$sunBorder'>0</td>";
 								} else {
-									$etat      = isset($data['etat']) ? strtoupper($data['etat']) : 'ABS';
-									$etatColor = isset($TYPE_COLORS[$etat]) ? $TYPE_COLORS[$etat] : '#ff0000';
-									echo "<td style='background:$etatColor;color:#fff;$sunBorder'>$etat</td>";
+									$etat = isset($data['etat']) ? strtoupper(trim((string)$data['etat'])) : 'ABS';
+									// Shift types J/N must never appear as cell status — show 0
+									if ($etat === 'J' || $etat === 'N' || $etat === 'NJ' || $etat === '') {
+										echo "<td style='background:#7f7f80;color:#fff;$sunBorder'>0</td>";
+									} else {
+										$etatColor = isset($TYPE_COLORS[$etat]) ? $TYPE_COLORS[$etat] : $ABS;
+										echo "<td style='background:$etatColor;color:#fff;$sunBorder'>" . h($etat) . "</td>";
+									}
 								}
 							else:
 								if ($d < $today && $hasAnyDayRecord) {
@@ -319,7 +329,7 @@
 								} elseif ($d === $today && isset($todayPointages[$uid])) {
 									echo "<td style='background:#ffc107;color:#000;$sunBorder'>0</td>";
 								} else {
-									echo "<td style='background:#ff0000;color:#fff;$sunBorder'>ABS</td>";
+									echo "<td style='background:$ABS;color:#fff;$sunBorder'>ABS</td>";
 								}
 							endif;
 						endfor;
@@ -332,9 +342,18 @@
 							?></td>
 
 						<td><?php
-							$exh = floor($totalExcess / 60);
-							$exm = $totalExcess % 60;
-							echo str_pad($exh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($exm, 2, '0', STR_PAD_LEFT);
+							$shh = floor($userHeuresSupMins / 60);
+							$smm = $userHeuresSupMins % 60;
+							echo str_pad($shh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($smm, 2, '0', STR_PAD_LEFT);
+							$globalHeuresSup += $userHeuresSupMins;
+							?></td>
+
+						<td><?php
+							$totalGlobalMins = $totalMinutes + $userHeuresSupMins;
+							$ghh = floor($totalGlobalMins / 60);
+							$gmm = $totalGlobalMins % 60;
+							echo str_pad($ghh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($gmm, 2, '0', STR_PAD_LEFT);
+							$globalTotalGlobal += $totalGlobalMins;
 							?></td>
 
 						<?php foreach ($TYPERH_FOR_REPORT as $ty): ?>
@@ -342,33 +361,7 @@
 						<?php endforeach; ?>
 					</tr>
 
-					<?php
-					$nextDept = null;
-					if ($uIdx + 1 < $usersCount) {
-						$nu = $usersView[$uIdx + 1];
-						$nextDept = isset($departements[$nu['User']['departement_id']])
-							? trim($departements[$nu['User']['departement_id']]) : '-';
-					}
-					$endOfDept = ($nextDept !== $dept);
-					if ($endOfDept):
-					?>
-						<tr style="background:#65b8ff;color:#fff;font-weight:bold;font-size:11px">
-							<td style="font-size:11px"><?php echo h($dept); ?> — TOTAL</td>
-							<td>--</td>
-							<td>--</td>
-							<td>--</td>
-							<td>--</td>
-							<?php for ($i = 0; $i <= $days; $i++) echo "<td>--</td>"; ?>
-							<td>--</td>
-							<td>--</td>
-							<?php foreach ($TYPERH_FOR_REPORT as $ty): ?><td>--</td><?php endforeach; ?>
-						</tr>
-					<?php endif; ?>
-
-				<?php
-					$uIdx++;
-				endforeach;
-				?>
+				<?php endforeach; ?>
 
 				<!-- GLOBAL TOTAL -->
 				<tr style="background:#2c3e50;color:#fff;font-weight:bold;font-size:11px">
@@ -390,9 +383,14 @@
 						echo str_pad($ght, 2, '0', STR_PAD_LEFT) . ':' . str_pad($gtm, 2, '0', STR_PAD_LEFT);
 						?></td>
 					<td><?php
-						$gexh = floor($globalExcessGrand / 60);
-						$gexm = $globalExcessGrand % 60;
-						echo str_pad($gexh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($gexm, 2, '0', STR_PAD_LEFT);
+						$gsh = floor($globalHeuresSup / 60);
+						$gsm = $globalHeuresSup % 60;
+						echo str_pad($gsh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($gsm, 2, '0', STR_PAD_LEFT);
+						?></td>
+					<td><?php
+						$ggh = floor($globalTotalGlobal / 60);
+						$ggm = $globalTotalGlobal % 60;
+						echo str_pad($ggh, 2, '0', STR_PAD_LEFT) . ':' . str_pad($ggm, 2, '0', STR_PAD_LEFT);
 						?></td>
 					<?php foreach ($TYPERH_FOR_REPORT as $ty): ?><td>--</td><?php endforeach; ?>
 				</tr>
@@ -426,7 +424,7 @@
 			if (c.charAt(0) === '#') {
 				var h = c.slice(1);
 				if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-				if (h.length === 8) h = h.slice(-6);
+				if (h.length === 8) h = h.slice(0, 6); // RRGGBBAA → RRGGBB
 				return h.toUpperCase();
 			}
 			var m = c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
@@ -588,6 +586,169 @@
 			} finally {
 				$btn.prop('disabled', false).text('📊 Export Excel (Coloré)');
 			}
+		});
+
+		// ✅ Export PDF landscape with colors (jsPDF + autoTable — no html2canvas)
+		$('#btn_export_pdf').on('click', function() {
+			if (typeof window.jspdf === 'undefined' || typeof window.jspdf.jsPDF === 'undefined') {
+				alert('Librairie PDF non chargée. Rechargez la page.');
+				return;
+			}
+
+			var $btn = $(this);
+			$btn.prop('disabled', true).text('⏳ PDF...');
+
+			// Let UI update before heavy work
+			setTimeout(function() {
+				try {
+					var table = document.getElementById('exemple');
+					if (!table) {
+						alert('Table introuvable.');
+						return;
+					}
+
+					function hexToRgb(hex) {
+						if (!hex) return null;
+						hex = String(hex).replace('#', '');
+						if (hex.length === 8) hex = hex.slice(0, 6);
+						if (hex.length !== 6) return null;
+						return [
+							parseInt(hex.slice(0, 2), 16),
+							parseInt(hex.slice(2, 4), 16),
+							parseInt(hex.slice(4, 6), 16)
+						];
+					}
+
+					// Fast: only inline styles (avoid getComputedStyle on thousands of cells)
+					function getStyleFast(el) {
+						var s = el.getAttribute('style') || '';
+						var bg = null, fg = null;
+						var bold = /font-weight\s*:\s*bold/i.test(s);
+						var bgM = s.match(/background(?:-color)?\s*:\s*([^;]+)/i);
+						var fgM = s.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
+						if (bgM) bg = normalizeColor(bgM[1]);
+						if (fgM) fg = normalizeColor(fgM[1]);
+						if (isUselessBg(bg)) {
+							var tr = el.parentElement;
+							if (tr && tr.tagName === 'TR') {
+								var ts = tr.getAttribute('style') || '';
+								var tbg = ts.match(/background(?:-color)?\s*:\s*([^;]+)/i);
+								var tfg = ts.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
+								if (tbg) {
+									var nb = normalizeColor(tbg[1]);
+									if (!isUselessBg(nb)) bg = nb;
+								}
+								if (!fg && tfg) fg = normalizeColor(tfg[1]);
+								if (/bold/i.test(ts)) bold = true;
+							}
+						}
+						if (isUselessBg(bg)) bg = null;
+						return { bg: bg, fg: fg, bold: bold };
+					}
+
+					var head = [];
+					var headStyles = [];
+					$(table).find('thead tr').first().find('th').each(function() {
+						head.push($(this).text().replace(/\s+/g, ' ').trim());
+						var st = getStyleFast(this);
+						if (!st.bg) st.bg = '343A40';
+						if (!st.fg) st.fg = 'FFFFFF';
+						st.bold = true;
+						headStyles.push(st);
+					});
+
+					var body = [];
+					var bodyStyles = [];
+					$(table).find('tbody tr').each(function() {
+						var row = [];
+						var styles = [];
+						$(this).children('td').each(function() {
+							row.push($(this).text().replace(/\s+/g, ' ').trim());
+							styles.push(getStyleFast(this));
+						});
+						if (row.length) {
+							body.push(row);
+							bodyStyles.push(styles);
+						}
+					});
+
+					if (!head.length || !body.length) {
+						alert('Aucune donnée à exporter.');
+						return;
+					}
+
+					var title = <?php echo json_encode($title); ?>;
+					var jsPDF = window.jspdf.jsPDF;
+					var pdf = new jsPDF({
+						orientation: 'landscape',
+						unit: 'mm',
+						format: 'a3'
+					});
+
+					pdf.setFontSize(11);
+					pdf.text(title, 8, 10);
+
+					pdf.autoTable({
+						head: [head],
+						body: body,
+						startY: 14,
+						theme: 'grid',
+						styles: {
+							fontSize: 5,
+							cellPadding: 0.4,
+							halign: 'center',
+							valign: 'middle',
+							lineColor: [180, 180, 180],
+							lineWidth: 0.1,
+							overflow: 'linebreak',
+							minCellHeight: 3.2
+						},
+						headStyles: {
+							fontSize: 5,
+							fillColor: [52, 58, 64],
+							textColor: [255, 255, 255],
+							fontStyle: 'bold'
+						},
+						margin: { top: 14, left: 5, right: 5, bottom: 8 },
+						tableWidth: 'auto',
+						didParseCell: function(data) {
+							if (data.section === 'head') {
+								var hs = headStyles[data.column.index];
+								if (hs) {
+									var rgb = hexToRgb(hs.bg);
+									if (rgb) data.cell.styles.fillColor = rgb;
+									var frgb = hexToRgb(hs.fg);
+									if (frgb) data.cell.styles.textColor = frgb;
+									if (hs.bold) data.cell.styles.fontStyle = 'bold';
+								}
+								return;
+							}
+							if (data.section === 'body') {
+								var rs = bodyStyles[data.row.index];
+								if (!rs) return;
+								var st = rs[data.column.index];
+								if (!st) return;
+								var brgb = hexToRgb(st.bg);
+								if (brgb) {
+									data.cell.styles.fillColor = brgb;
+									data.cell.styles.textColor = hexToRgb(st.fg) || [255, 255, 255];
+								} else if (st.fg) {
+									var t = hexToRgb(st.fg);
+									if (t) data.cell.styles.textColor = t;
+								}
+								if (st.bold) data.cell.styles.fontStyle = 'bold';
+							}
+						}
+					});
+
+					pdf.save(title + '.pdf');
+				} catch (err) {
+					console.error(err);
+					alert('Erreur export PDF: ' + (err.message || err));
+				} finally {
+					$btn.prop('disabled', false).text('📄 Export PDF');
+				}
+			}, 50);
 		});
 
 	});
