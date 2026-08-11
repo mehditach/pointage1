@@ -89,6 +89,11 @@ class StatsController extends AppController
                 : null;
         }
 
+        // Pagination: 50 / 100 / 200 / 500 / Tous — default 50
+        // export_fragment=1 → full dataset as HTML table only (for Excel/PDF, no page reload)
+        $export_fragment = !empty($_REQUEST['export_fragment']);
+        list($per_page, $page, $forceAll) = $this->_resolvePagination($export_fragment);
+
         // ============ Users ============
         $conditions = [
             'User.archive'               => 1,
@@ -144,17 +149,14 @@ class StatsController extends AppController
         $TYPE_COLORS       = [];
         $TYPERH_FOR_REPORT = [];
         foreach ($typerhs as $t) {
-            $code = strtoupper(trim($t['Typerh']['code']));
+            $code = strtoupper(trim((string)$t['Typerh']['code']));
             if ($code !== '')
                 $TYPE_COLORS[$code] = $t['Typerh']['color'];
             if ((int)$t['Typerh']['rapport'] === 1)
                 $TYPERH_FOR_REPORT[] = $t['Typerh'];
         }
 
-        $userIds = Hash::extract($users, '{n}.User.id');
-        $idsSql  = !empty($userIds) ? implode(',', array_map('intval', $userIds)) : '0';
-
-        // ============ Users view (no empty-day prefill — saves hundreds of MB) ============
+        // Skeleton + sort, then paginate BEFORE loading heavy data
         $usersView = [];
         foreach ($users as $u) {
             $uid = (int)$u['User']['id'];
@@ -170,7 +172,37 @@ class StatsController extends AppController
         }
         unset($users);
 
-        // ============ Calculs (inject directly, free raw rows) ============
+        $usersView = array_values($usersView);
+        usort($usersView, function ($a, $b) {
+            $societeA  = isset($a['Societe']['nom'])      ? strtoupper(trim($a['Societe']['nom']))      : 'ZZZZ';
+            $societeB  = isset($b['Societe']['nom'])      ? strtoupper(trim($b['Societe']['nom']))      : 'ZZZZ';
+            if ($societeA !== $societeB) return strcmp($societeA, $societeB);
+
+            $chantierA = isset($a['Chantier']['nom'])     ? strtoupper(trim($a['Chantier']['nom']))     : 'ZZZZ';
+            $chantierB = isset($b['Chantier']['nom'])     ? strtoupper(trim($b['Chantier']['nom']))     : 'ZZZZ';
+            if ($chantierA !== $chantierB) return strcmp($chantierA, $chantierB);
+
+            $sectionA  = isset($a['Section']['name'])     ? strtoupper(trim($a['Section']['name']))     : 'ZZZZ';
+            $sectionB  = isset($b['Section']['name'])     ? strtoupper(trim($b['Section']['name']))     : 'ZZZZ';
+            if ($sectionA !== $sectionB) return strcmp($sectionA, $sectionB);
+
+            $deptA     = isset($a['Departement']['name']) ? strtoupper(trim($a['Departement']['name'])) : 'ZZZZ';
+            $deptB     = isset($b['Departement']['name']) ? strtoupper(trim($b['Departement']['name'])) : 'ZZZZ';
+            if ($deptA !== $deptB) return strcmp($deptA, $deptB);
+
+            return strcmp(strtoupper($a['User']['name']), strtoupper($b['User']['name']));
+        });
+
+        $totalUsers = count($usersView);
+        list($usersView, $page, $totalPages, $per_page) = $this->_slicePage($usersView, $per_page, $page, $forceAll);
+
+        $userIds = [];
+        foreach ($usersView as $u) {
+            $userIds[] = (int)$u['User']['id'];
+        }
+        $idsSql = !empty($userIds) ? implode(',', array_map('intval', $userIds)) : '0';
+
+        // ============ Calculs (page / export users only) ============
         if (!empty($userIds)) {
             $calculs = $this->Calcul->find('all', [
                 'fields' => [
@@ -202,15 +234,20 @@ class StatsController extends AppController
                 'order'     => ['Calcul.user_id', 'Calcul.date', 'Calcul.id']
             ]);
 
+            $byUid = [];
+            foreach ($usersView as $idx => $u) {
+                $byUid[(int)$u['User']['id']] = $idx;
+            }
+
             foreach ($calculs as $r) {
                 $uid = (int)$r['Calcul']['user_id'];
-                if (!isset($usersView[$uid])) continue;
+                if (!isset($byUid[$uid])) continue;
 
                 $d    = $r['Calcul']['date'];
                 $type = strtoupper(trim((string)$r['Calcul']['type']));
                 if ($type === 'NJ' || $type === '') $type = 'J';
 
-                $usersView[$uid]['Etat'][$d][0] = [
+                $usersView[$byUid[$uid]]['Etat'][$d][0] = [
                     'etat'                 => $type,
                     'type'                 => $type,
                     'date'                 => $d,
@@ -231,10 +268,10 @@ class StatsController extends AppController
                     'heures_sup'           => $r['Calcul']['heures_sup']
                 ];
             }
-            unset($calculs);
+            unset($calculs, $byUid);
         }
 
-        // ============ Presence maps via DISTINCT SQL (not full pointage rows) ============
+        // ============ Presence maps ============
         $dayPointages = [];
         $dayPlannings = [];
         $todayPointages = [];
@@ -280,29 +317,7 @@ class StatsController extends AppController
             unset($rows);
         }
 
-        // ============ Sort ============
-        $usersView = array_values($usersView);
-        usort($usersView, function ($a, $b) {
-            $societeA  = isset($a['Societe']['nom'])      ? strtoupper(trim($a['Societe']['nom']))      : 'ZZZZ';
-            $societeB  = isset($b['Societe']['nom'])      ? strtoupper(trim($b['Societe']['nom']))      : 'ZZZZ';
-            if ($societeA !== $societeB) return strcmp($societeA, $societeB);
-
-            $chantierA = isset($a['Chantier']['nom'])     ? strtoupper(trim($a['Chantier']['nom']))     : 'ZZZZ';
-            $chantierB = isset($b['Chantier']['nom'])     ? strtoupper(trim($b['Chantier']['nom']))     : 'ZZZZ';
-            if ($chantierA !== $chantierB) return strcmp($chantierA, $chantierB);
-
-            $sectionA  = isset($a['Section']['name'])     ? strtoupper(trim($a['Section']['name']))     : 'ZZZZ';
-            $sectionB  = isset($b['Section']['name'])     ? strtoupper(trim($b['Section']['name']))     : 'ZZZZ';
-            if ($sectionA !== $sectionB) return strcmp($sectionA, $sectionB);
-
-            $deptA     = isset($a['Departement']['name']) ? strtoupper(trim($a['Departement']['name'])) : 'ZZZZ';
-            $deptB     = isset($b['Departement']['name']) ? strtoupper(trim($b['Departement']['name'])) : 'ZZZZ';
-            if ($deptA !== $deptB) return strcmp($deptA, $deptB);
-
-            return strcmp(strtoupper($a['User']['name']), strtoupper($b['User']['name']));
-        });
-
-        // ============ Heures_sup (period totals from heursups) ============
+        // ============ Heures_sup ============
         $heuresSupByUser = [];
         if (!empty($userIds)) {
             $this->loadModel('Heursup');
@@ -330,9 +345,19 @@ class StatsController extends AppController
         $chantiers   = $this->User->Chantier->find('list',   ['fields' => ['id', 'nom']]);
         $sections    = $this->User->Section->find('list',    ['fields' => ['id', 'name']]);
         $postes      = $this->User->Poste->find('list',      ['fields' => ['id', 'poste']]);
-        $categories  = $this->User->Categorie->find('list',  ['fields' => ['id', 'categorite']]);
+        $categories  = $this->User->Categorie->find('list',  [
+            'fields'     => ['id', 'categorite'],
+            'conditions' => ['Categorie.categorite NOT IN' => ['TP', 'T P', 'T.P']],
+        ]);
 
         $title = "Rapport de pointage par heure du $date_debut au $date_fin";
+        $perPageOptions = [50, 100, 200, 500, 'all'];
+        $auto_export = '';
+        $paginationItems = $this->_paginationItems($page, $totalPages);
+
+        if ($export_fragment) {
+            $this->layout = false;
+        }
 
         $this->set(compact(
             'date_debut',
@@ -358,7 +383,15 @@ class StatsController extends AppController
             'todayPointages',
             'dayPointages',
             'dayPlannings',
-            'heuresSupByUser'
+            'heuresSupByUser',
+            'per_page',
+            'page',
+            'totalPages',
+            'totalUsers',
+            'perPageOptions',
+            'auto_export',
+            'export_fragment',
+            'paginationItems'
         ));
     }
 
@@ -759,38 +792,67 @@ class StatsController extends AppController
             'recursive' => -1
         ]);
 
+        // Planning type for the selected day (prefer over punch etat)
+        $planTypeByUser = [];
+        if (!empty($userIds)) {
+            $dayPlanings = $this->Planing->find('all', [
+                'fields' => ['Planing.user_id', 'Planing.type'],
+                'conditions' => [
+                    'Planing.user_id' => $userIds,
+                    'Planing.date'    => $date,
+                ],
+                'recursive' => -1
+            ]);
+            foreach ($dayPlanings as $pl) {
+                $puid = (int)$pl['Planing']['user_id'];
+                $ptype = strtoupper(trim((string)$pl['Planing']['type']));
+                if ($ptype === 'NJ') $ptype = 'J';
+                if ($ptype === 'NUIT') $ptype = 'N';
+                if ($ptype === 'J' || $ptype === 'N') {
+                    $planTypeByUser[$puid] = $ptype;
+                }
+            }
+            unset($dayPlanings);
+        }
+
         $ptgByUser = [];
         foreach ($allPointages as $p) {
             $uid   = (int)$p['Pointage']['user_id'];
             $pdate = date('Y-m-d', strtotime($p['Pointage']['date']));
             $time  = date('H:i:s', strtotime($p['Pointage']['date']));
-            $etat  = (int)$p['Pointage']['etat'];
+            $plan  = isset($planTypeByUser[$uid]) ? $planTypeByUser[$uid] : null;
 
-            // J entry: today 05:00→13:00
-            if ($pdate === $date && $time >= '05:00:00' && $time < '13:00:00' && ($etat === 1 || $etat === -1))
-                if (!isset($ptgByUser[$uid]['entree_j']))
-                    $ptgByUser[$uid]['entree_j'] = $p['Pointage'];
+            // Ignore device etat — windows + planning only
+
+            // N exit: today 00:00→09:00 (not if planned J — morning is day entry)
+            if ($pdate === $date && $time < '09:00:00' && $plan !== 'J') {
+                if (!isset($ptgByUser[$uid]['sortie_n']))
+                    $ptgByUser[$uid]['sortie_n'] = $p['Pointage'];
+            }
+
+            // J entry: today 05:00→13:00 (not early morning if planned N — that is night exit)
+            if ($pdate === $date && $time >= '05:00:00' && $time < '13:00:00') {
+                if (!($plan === 'N' && $time < '09:00:00')) {
+                    if (!isset($ptgByUser[$uid]['entree_j']))
+                        $ptgByUser[$uid]['entree_j'] = $p['Pointage'];
+                }
+            }
 
             // J exit: today 17:00→18:59
-            if ($pdate === $date && $time >= '17:00:00' && $time < '19:00:00' && ($etat === 0 || $etat === -1))
+            if ($pdate === $date && $time >= '17:00:00' && $time < '19:00:00')
                 $ptgByUser[$uid]['sortie_j'] = $p['Pointage'];
 
             // N entry: yesterday 17:00→23:59
-            if ($pdate === $date_prev && $time >= '17:00:00' && ($etat === 1 || $etat === -1))
+            if ($pdate === $date_prev && $time >= '17:00:00')
                 if (!isset($ptgByUser[$uid]['entree_n']))
                     $ptgByUser[$uid]['entree_n'] = $p['Pointage'];
 
-            // N exit: today 00:00→09:00, etat=0 only
-            if ($pdate === $date && $time >= '00:00:00' && $time < '09:00:00' && $etat === 0)
-                if (!isset($ptgByUser[$uid]['sortie_n']))
-                    $ptgByUser[$uid]['sortie_n'] = $p['Pointage'];
-
             // N entry tonight: today 19:00→23:59
-            if ($pdate === $date && $time >= '19:00:00' && ($etat === 1 || $etat === -1))
+            if ($pdate === $date && $time >= '19:00:00')
                 if (!isset($ptgByUser[$uid]['entree_n_today']))
                     $ptgByUser[$uid]['entree_n_today'] = $p['Pointage'];
 
-            // ✅ AJOUTER ICI — any pointage today
+            // Any pointage today (fallback)
             if ($pdate === $date)
                 if (!isset($ptgByUser[$uid]['any_today']))
                     $ptgByUser[$uid]['any_today'] = $p['Pointage'];
@@ -802,12 +864,17 @@ class StatsController extends AppController
         foreach ($users as $u) {
             $uid = (int)$u['User']['id'];
             $ptg = isset($ptgByUser[$uid]) ? $ptgByUser[$uid] : [];
+            $planShift = isset($planTypeByUser[$uid]) ? $planTypeByUser[$uid] : null;
 
             $shift = $entree = $sortie = $ptse = $ptss = null;
             $statut = 'absent';
 
-            if (isset($ptg['entree_j'])) {
-                $shift  = 'J';
+            // Prefer night chain when planning is N
+            $useNight = ($planShift === 'N')
+                || (!isset($ptg['entree_j']) && (isset($ptg['entree_n']) || isset($ptg['entree_n_today'])));
+
+            if (!$useNight && isset($ptg['entree_j'])) {
+                $shift  = $planShift ? $planShift : 'J';
                 $entree = date('H:i', strtotime($ptg['entree_j']['date']));
                 $ptse   = $ptg['entree_j']['ip'];
                 $statut = 'encours';
@@ -817,7 +884,7 @@ class StatsController extends AppController
                     $statut = 'sorti';
                 }
             } elseif (isset($ptg['entree_n'])) {
-                $shift  = 'N';
+                $shift  = $planShift ? $planShift : 'N';
                 $entree = date('H:i', strtotime($ptg['entree_n']['date']));
                 $ptse   = $ptg['entree_n']['ip'];
                 $statut = 'encours';
@@ -827,12 +894,22 @@ class StatsController extends AppController
                     $statut = 'sorti';
                 }
             } elseif (isset($ptg['entree_n_today'])) {
-                $shift  = 'N';
+                $shift  = $planShift ? $planShift : 'N';
                 $entree = date('H:i', strtotime($ptg['entree_n_today']['date']));
                 $ptse   = $ptg['entree_n_today']['ip'];
                 $statut = 'encours';
+            } elseif (isset($ptg['entree_j'])) {
+                $shift  = $planShift ? $planShift : 'J';
+                $entree = date('H:i', strtotime($ptg['entree_j']['date']));
+                $ptse   = $ptg['entree_j']['ip'];
+                $statut = 'encours';
+                if (isset($ptg['sortie_j'])) {
+                    $sortie = date('H:i', strtotime($ptg['sortie_j']['date']));
+                    $ptss   = $ptg['sortie_j']['ip'];
+                    $statut = 'sorti';
+                }
             } elseif (isset($ptg['any_today'])) {
-                $shift  = 'ND';
+                $shift  = $planShift ? $planShift : 'ND';
                 $entree = date('H:i', strtotime($ptg['any_today']['date']));
                 $ptse   = $ptg['any_today']['ip'];
                 $statut = 'encours';
@@ -885,6 +962,19 @@ class StatsController extends AppController
 
         $usersView = array_merge($encours, $presents, $absents);
 
+        // Pagination: 50 / 100 / 200 / 500 / Tous — default 50
+        $export_fragment = !empty($_REQUEST['export_fragment']);
+        list($per_page, $page, $forceAll) = $this->_resolvePagination($export_fragment);
+        $totalUsers = count($usersView);
+        list($usersView, $page, $totalPages, $per_page) = $this->_slicePage($usersView, $per_page, $page, $forceAll);
+        $perPageOptions = [50, 100, 200, 500, 'all'];
+        $auto_export = '';
+        $paginationItems = $this->_paginationItems($page, $totalPages);
+
+        if ($export_fragment) {
+            $this->layout = false;
+        }
+
         // ============ Dropdown options ============
         $societes     = $this->User->Societe->find('list',     ['fields' => ['id', 'nom']]);
         $chantiers    = $this->User->Chantier->find('list',    ['fields' => ['id', 'nom']]);
@@ -913,7 +1003,15 @@ class StatsController extends AppController
             'filter_dept',
             'filter_poste',
             'filter_shift',
-            'filter_statut'
+            'filter_statut',
+            'per_page',
+            'page',
+            'totalPages',
+            'totalUsers',
+            'perPageOptions',
+            'auto_export',
+            'export_fragment',
+            'paginationItems'
         ));
     }
 
@@ -1109,5 +1207,91 @@ class StatsController extends AppController
             'filter_shift',
             'filter_statut'
         ));
+    }
+
+    /**
+     * Build page list like: 1, 2, 3, …, 34
+     * @return array mixed ints and '...'
+     */
+    private function _paginationItems($page, $totalPages)
+    {
+        $totalPages = (int)$totalPages;
+        $page = (int)$page;
+        if ($totalPages <= 1) {
+            return [1];
+        }
+        $show = [];
+        $show[1] = true;
+        $show[$totalPages] = true;
+        for ($i = $page - 1; $i <= $page + 1; $i++) {
+            if ($i >= 1 && $i <= $totalPages) {
+                $show[$i] = true;
+            }
+        }
+        if ($page <= 3) {
+            $show[2] = true;
+            $show[3] = true;
+            $show[4] = true;
+        }
+        if ($page >= $totalPages - 2) {
+            $show[$totalPages - 1] = true;
+            $show[$totalPages - 2] = true;
+            $show[$totalPages - 3] = true;
+        }
+        ksort($show);
+        $items = [];
+        $prev = 0;
+        foreach (array_keys($show) as $p) {
+            if ($p < 1 || $p > $totalPages) {
+                continue;
+            }
+            if ($prev && $p > $prev + 1) {
+                $items[] = '...';
+            }
+            $items[] = $p;
+            $prev = $p;
+        }
+        return $items;
+    }
+
+    /**
+     * @return array [per_page (int|'all'), page (int), forceAll (bool)]
+     */
+    private function _resolvePagination($forceAll = false)
+    {
+        $raw = isset($_REQUEST['per_page']) ? $_REQUEST['per_page'] : 50;
+        if ($raw === 'all' || $raw === 'Tous' || $raw === 'TOUS') {
+            $per_page = 'all';
+        } else {
+            $per_page = (int)$raw;
+            if (!in_array($per_page, [50, 100, 200, 500], true)) {
+                $per_page = 50;
+            }
+        }
+        $page = isset($_REQUEST['page']) ? max(1, (int)$_REQUEST['page']) : 1;
+        if ($forceAll) {
+            $per_page = 'all';
+            $page = 1;
+        }
+        return [$per_page, $page, ($per_page === 'all')];
+    }
+
+    /**
+     * @return array [sliced rows, page, totalPages, per_page]
+     */
+    private function _slicePage(array $rows, $per_page, $page, $forceAll = false)
+    {
+        $total = count($rows);
+        if ($forceAll || $per_page === 'all') {
+            return [$rows, 1, 1, 'all'];
+        }
+        $per = (int)$per_page;
+        if ($per < 1) {
+            $per = 50;
+        }
+        $totalPages = max(1, (int)ceil($total / $per));
+        $page = min(max(1, (int)$page), $totalPages);
+        $offset = ($page - 1) * $per;
+        return [array_slice($rows, $offset, $per), $page, $totalPages, $per];
     }
 }

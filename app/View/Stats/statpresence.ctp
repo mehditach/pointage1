@@ -135,7 +135,6 @@
                         <option value="">Tous</option>
                         <option value="J" <?php echo ($filter_shift === 'J') ? 'selected' : ''; ?>>J</option>
                         <option value="N" <?php echo ($filter_shift === 'N') ? 'selected' : ''; ?>>N</option>
-                        <option value="ND" <?php echo ($filter_shift === 'ND') ? 'selected' : ''; ?>>ND</option>
                     </select>
                 </div>
                 <div class="col-md-2 mb-2">
@@ -146,8 +145,22 @@
                         <option value="absent" <?php echo ($filter_statut === 'absent') ? 'selected' : ''; ?>>🔴 Absents</option>
                     </select>
                 </div>
+                <div class="col-md-2 mb-2">
+                    <label class="small font-weight-bold">Par page</label>
+                    <select name="per_page" id="filter_per_page" class="form-control form-control-sm">
+                        <?php
+                        if (!isset($per_page)) $per_page = 50;
+                        if (!isset($perPageOptions)) $perPageOptions = [50, 100, 200, 500, 'all'];
+                        foreach ($perPageOptions as $opt):
+                            $label = ($opt === 'all') ? 'Tous' : $opt;
+                        ?>
+                            <option value="<?php echo h($opt); ?>" <?php echo ((string)$per_page === (string)$opt) ? 'selected' : ''; ?>><?php echo h($label); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <input type="hidden" name="page" id="filter_page" value="<?php echo isset($page) ? (int)$page : 1; ?>">
                 <div class="col-md-2 mb-2 d-flex align-items-end" style="gap:5px;">
-                    <button type="submit" class="btn btn-primary btn-sm">Appliquer</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="apply_filter">Appliquer</button>
                     <a href="<?php echo $this->Html->url(['controller' => 'stats', 'action' => 'statpresence']); ?>" class="btn btn-secondary btn-sm">Reset</a>
                 </div>
             </div>
@@ -165,8 +178,60 @@
     </span>
 </div>
 
+<?php
+if (!isset($totalUsers)) $totalUsers = count($usersView);
+if (!isset($page)) $page = 1;
+if (!isset($totalPages)) $totalPages = 1;
+if (!isset($per_page)) $per_page = 50;
+$isPaged = ($per_page !== 'all');
+?>
+<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap" style="gap:8px;">
+    <small class="text-muted">
+        <?php
+        $from = $isPaged ? (($page - 1) * (int)$per_page + 1) : 1;
+        $to = $isPaged ? min($page * (int)$per_page, $totalUsers) : $totalUsers;
+        if ($totalUsers === 0) {
+            echo '0 ligne';
+        } else {
+            echo 'Lignes ' . (int)$from . '–' . (int)$to . ' / ' . (int)$totalUsers;
+        }
+        ?>
+    </small>
+    <?php if ($isPaged && $totalPages > 1): ?>
+        <nav>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                    <a class="page-link js-goto-page" href="#" data-page="<?php echo max(1, $page - 1); ?>">‹</a>
+                </li>
+                <?php
+                if (empty($paginationItems)) {
+                    $paginationItems = range(1, (int)$totalPages);
+                }
+                foreach ($paginationItems as $p):
+                    if ($p === '...'):
+                ?>
+                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                <?php else: ?>
+                    <li class="page-item <?php echo ((int)$p === (int)$page) ? 'active' : ''; ?>">
+                        <a class="page-link js-goto-page" href="#" data-page="<?php echo (int)$p; ?>"><?php echo (int)$p; ?></a>
+                    </li>
+                <?php
+                    endif;
+                endforeach;
+                ?>
+                <li class="page-item <?php echo ($page >= $totalPages) ? 'disabled' : ''; ?>">
+                    <a class="page-link js-goto-page" href="#" data-page="<?php echo min($totalPages, $page + 1); ?>">›</a>
+                </li>
+            </ul>
+        </nav>
+    <?php endif; ?>
+</div>
+
+<?php $export_fragment = !empty($export_fragment); ?>
+<?php if (!$export_fragment): ?>
 <!-- TABLE -->
 <div class="table-responsive">
+<?php endif; ?>
     <table class="table table-bordered table-striped text-center" id="presence_table" style="font-size:11px">
         <thead class="thead-dark">
             <tr>
@@ -255,15 +320,40 @@
             <?php endif; ?>
         </tbody>
     </table>
+<?php if (!$export_fragment): ?>
 </div>
 
 <script>
     $(document).ready(function() {
-        $('#btn_export').on('click', function() {
+        var exportUrl = <?php echo json_encode($this->Html->url(['controller' => 'stats', 'action' => 'statpresence'])); ?>;
+
+        function submitFilters(opts) {
+            opts = opts || {};
+            if (opts.page != null) $('#filter_page').val(opts.page);
+            if (opts.per_page != null) $('#filter_per_page').val(opts.per_page);
+            $('#filterPanel form').submit();
+        }
+
+        $('#apply_filter').on('click', function(e) {
+            e.preventDefault();
+            submitFilters({ page: 1 });
+        });
+
+        $('#filter_per_page').on('change', function() {
+            submitFilters({ page: 1, per_page: $(this).val() });
+        });
+
+        $(document).on('click', '.js-goto-page', function(e) {
+            e.preventDefault();
+            if ($(this).parent().hasClass('disabled') || $(this).parent().hasClass('active')) return;
+            submitFilters({ page: $(this).data('page') });
+        });
+
+        function doExcelExport($table) {
             var wb = XLSX.utils.book_new();
             var ws_data = [];
             ws_data.push(['Statut', 'MAT', 'Mat Client', 'Nom & Prénom', 'Société', 'Chantier', 'Section', 'Service', 'Fonction', 'Shift', 'Entrée', 'Pointeuse entrée', 'Sortie', 'Pointeuse sortie']);
-            $('#presence_table tbody tr').each(function() {
+            $table.find('tbody tr').each(function() {
                 var row = [];
                 var isGroup = $(this).find('td').length === 1;
                 if (isGroup) return;
@@ -275,6 +365,35 @@
             var ws = XLSX.utils.aoa_to_sheet(ws_data);
             XLSX.utils.book_append_sheet(wb, ws, 'Présence');
             XLSX.writeFile(wb, 'rapport_presence_<?php echo $date; ?>.xlsx');
+        }
+
+        $('#btn_export').on('click', function() {
+            var $btn = $(this);
+            $btn.prop('disabled', true).text('⏳ Export...');
+            var data = $('#filterPanel form').serializeArray().filter(function(item) {
+                return item.name !== 'per_page' && item.name !== 'page' && item.name !== 'export_fragment' && item.name !== 'auto_export';
+            });
+            data.push({ name: 'per_page', value: 'all' });
+            data.push({ name: 'page', value: '1' });
+            data.push({ name: 'export_fragment', value: '1' });
+
+            $.ajax({
+                url: exportUrl,
+                type: 'POST',
+                data: data
+            }).done(function(html) {
+                var $table = $('<div>').html(html).find('#presence_table');
+                if (!$table.length) {
+                    alert('Table export introuvable');
+                    return;
+                }
+                doExcelExport($table);
+            }).fail(function() {
+                alert('Erreur export Excel');
+            }).always(function() {
+                $btn.prop('disabled', false).text('📥 Export Excel');
+            });
         });
     });
 </script>
+<?php endif; ?>

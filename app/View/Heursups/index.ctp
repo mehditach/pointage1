@@ -92,7 +92,7 @@
             <tr>
                 <th>Mat Client</th>
                 <th>Agent</th>
-                <th>Heures_sup</th>
+                <th>Heures sup</th>
                 <th>Période</th>
                 <th>Action</th>
             </tr>
@@ -318,7 +318,7 @@ $(document).ready(function() {
 
     $('#btn_export').on('click', function() {
         var wb = XLSX.utils.book_new();
-        var ws_data = [['Mat Client', 'Agent', 'Heures_sup', 'Période début', 'Période fin']];
+        var ws_data = [['Mat Client', 'Agent', 'Heures sup', 'Période début', 'Période fin']];
         $('#heursups_tbody tr').each(function() {
             if ($(this).find('td').length < 4) return;
             var cells = $(this).find('td');
@@ -331,7 +331,7 @@ $(document).ready(function() {
             ]);
         });
         var ws = XLSX.utils.aoa_to_sheet(ws_data);
-        XLSX.utils.book_append_sheet(wb, ws, 'Heures_sup');
+        XLSX.utils.book_append_sheet(wb, ws, 'Heures sup');
         XLSX.writeFile(wb, 'heures_sup_<?php echo $date_debut; ?>_<?php echo $date_fin; ?>.xlsx');
     });
 });

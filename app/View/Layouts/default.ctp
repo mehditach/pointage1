@@ -323,7 +323,7 @@
                             <a href="<?php echo $this->Html->url(array('controller' => "stats", "action" => "statpresence")); ?>">Présences et absences <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "stats", "action" => "rapport_jour")); ?>">Heurs prolongées <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "taches", "action" => "index")); ?>">Taches <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
-                            <a href="<?php echo $this->Html->url(array('controller' => "heursups", "action" => "index")); ?>">Heures_sup <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
+                            <a href="<?php echo $this->Html->url(array('controller' => "heursups", "action" => "index")); ?>">Heures sup <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i></a>
                             <a href="<?php echo $this->Html->url(array('controller' => "poste_nuits", "action" => "index")); ?>">
                                 Postes Nuit <i class="text-right fa-thin fa-arrow-right-long fa-fw"></i>
                             </a>

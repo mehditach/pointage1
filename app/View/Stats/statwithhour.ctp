@@ -1,3 +1,12 @@
+<?php $export_fragment = !empty($export_fragment); ?>
+<?php
+if (!isset($totalUsers)) $totalUsers = isset($usersView) ? count($usersView) : 0;
+if (!isset($page)) $page = 1;
+if (!isset($totalPages)) $totalPages = 1;
+if (!isset($per_page)) $per_page = 50;
+$isPaged = ($per_page !== 'all');
+?>
+<?php if (!$export_fragment): ?>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -52,7 +61,9 @@
 		margin-bottom: 15px;
 	}
 </style>
+<?php endif; ?>
 
+<?php if (!$export_fragment): ?>
 <div class="container-fluid">
 
 	<!-- Info cards -->
@@ -174,6 +185,20 @@
 							<?php endforeach; ?>
 						</select>
 					</div>
+					<div class="col-md-2 mb-2">
+						<label class="small font-weight-bold">Par page</label>
+						<select name="per_page" id="filter_per_page" class="form-control form-control-sm">
+							<?php
+							if (!isset($per_page)) $per_page = 50;
+							if (!isset($perPageOptions)) $perPageOptions = [50, 100, 200, 500, 'all'];
+							foreach ($perPageOptions as $opt):
+								$label = ($opt === 'all') ? 'Tous' : $opt;
+							?>
+								<option value="<?php echo h($opt); ?>" <?php echo ((string)$per_page === (string)$opt) ? 'selected' : ''; ?>><?php echo h($label); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+					<input type="hidden" name="page" id="filter_page" value="<?php echo isset($page) ? (int)$page : 1; ?>">
 					<div class="col-md-2 mb-2 d-flex align-items-end" style="gap:5px;">
 						<button type="submit" class="btn btn-primary btn-sm" id="apply_filter">Appliquer</button>
 						<a href="<?php echo $this->Html->url(['action' => 'statwithhour']); ?>" class="btn btn-secondary btn-sm">Reset</a>
@@ -183,8 +208,56 @@
 		</div>
 	</div>
 
+	<?php
+	// pagination vars already set at top of view
+	?>
+	<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap" style="gap:8px;">
+		<small class="text-muted">
+			<?php
+			$from = $isPaged ? (($page - 1) * (int)$per_page + 1) : 1;
+			$to = $isPaged ? min($page * (int)$per_page, $totalUsers) : $totalUsers;
+			if ($totalUsers === 0) {
+				echo '0 employé';
+			} else {
+				echo 'Employés ' . (int)$from . '–' . (int)$to . ' / ' . (int)$totalUsers;
+			}
+			?>
+		</small>
+		<?php if ($isPaged && $totalPages > 1): ?>
+			<nav>
+				<ul class="pagination pagination-sm mb-0">
+					<li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+						<a class="page-link js-goto-page" href="#" data-page="<?php echo max(1, $page - 1); ?>">‹</a>
+					</li>
+					<?php
+					if (empty($paginationItems)) {
+						$paginationItems = range(1, (int)$totalPages);
+					}
+					foreach ($paginationItems as $p):
+						if ($p === '...'):
+					?>
+						<li class="page-item disabled"><span class="page-link">…</span></li>
+					<?php else: ?>
+						<li class="page-item <?php echo ((int)$p === (int)$page) ? 'active' : ''; ?>">
+							<a class="page-link js-goto-page" href="#" data-page="<?php echo (int)$p; ?>"><?php echo (int)$p; ?></a>
+						</li>
+					<?php
+						endif;
+					endforeach;
+					?>
+					<li class="page-item <?php echo ($page >= $totalPages) ? 'disabled' : ''; ?>">
+						<a class="page-link js-goto-page" href="#" data-page="<?php echo min($totalPages, $page + 1); ?>">›</a>
+					</li>
+				</ul>
+			</nav>
+		<?php endif; ?>
+	</div>
+	<?php endif; /* !$export_fragment chrome */ ?>
+
+	<?php if (!$export_fragment): ?>
 	<!-- Main Table -->
 	<div class="table-responsive">
+	<?php endif; ?>
 		<table id="exemple" class="table table-bordered table-striped text-center" style="font-size:11px">
 			<thead class="thead-dark">
 				<tr>
@@ -203,7 +276,7 @@
 					}
 					?>
 					<th>Total Normal</th>
-					<th>Heures_sup</th>
+					<th>Heures sup</th>
 					<th>Total global</th>
 					<?php foreach ($TYPERH_FOR_REPORT as $ty): ?>
 						<th><?php echo h($ty['name']); ?></th>
@@ -363,9 +436,9 @@
 
 				<?php endforeach; ?>
 
-				<!-- GLOBAL TOTAL -->
+				<!-- GLOBAL TOTAL (page totals when paginated) -->
 				<tr style="background:#2c3e50;color:#fff;font-weight:bold;font-size:11px">
-					<td>GLOBAL TOTAL</td>
+					<td><?php echo !empty($isPaged) ? 'TOTAL PAGE' : 'GLOBAL TOTAL'; ?></td>
 					<td>--</td>
 					<td>--</td>
 					<td>--</td>
@@ -397,6 +470,7 @@
 
 			</tbody>
 		</table>
+	<?php if (!$export_fragment): ?>
 	</div>
 
 
@@ -406,16 +480,85 @@
 <script>
 	$(document).ready(function() {
 
-		// ✅ Update daterange before submit
-		$('#apply_filter').on('click', function(e) {
+		var exportUrl = <?php echo json_encode($this->Html->url(['action' => 'statwithhour'])); ?>;
+		var logoUrl = <?php echo json_encode($this->Html->url('/img/SGTM-logo.png')); ?>;
+
+		function loadLogoBytes() {
+			return fetch(logoUrl).then(function(r) {
+				if (!r.ok) throw new Error('Logo introuvable');
+				return r.arrayBuffer();
+			});
+		}
+
+		function arrayBufferToBase64(buffer) {
+			var bytes = new Uint8Array(buffer);
+			var binary = '';
+			var chunk = 0x8000;
+			for (var i = 0; i < bytes.length; i += chunk) {
+				binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+			}
+			return btoa(binary);
+		}
+
+		function submitFilters(opts) {
+			opts = opts || {};
 			var debut = $('#filter_date_debut').val();
 			var fin = $('#filter_date_fin').val();
 			if (!debut || !fin) {
 				alert('Veuillez sélectionner les deux dates.');
-				e.preventDefault();
-				return;
+				return false;
 			}
 			$('#daterange_hidden').val(debut + ' / ' + fin);
+			if (opts.page != null) $('#filter_page').val(opts.page);
+			if (opts.per_page != null) $('#filter_per_page').val(opts.per_page);
+			$('#filterPanel form').submit();
+			return true;
+		}
+
+		function buildExportFormData() {
+			var debut = $('#filter_date_debut').val();
+			var fin = $('#filter_date_fin').val();
+			$('#daterange_hidden').val(debut + ' / ' + fin);
+			var data = $('#filterPanel form').serializeArray();
+			// force full dataset for export, keep current screen pagination unchanged
+			data = data.filter(function(item) {
+				return item.name !== 'per_page' && item.name !== 'page' && item.name !== 'auto_export' && item.name !== 'export_fragment';
+			});
+			data.push({ name: 'per_page', value: 'all' });
+			data.push({ name: 'page', value: '1' });
+			data.push({ name: 'export_fragment', value: '1' });
+			return data;
+		}
+
+		function loadFullTable() {
+			return $.ajax({
+				url: exportUrl,
+				type: 'POST',
+				data: buildExportFormData()
+			}).then(function(html) {
+				var $wrap = $('<div>').html(html);
+				var $table = $wrap.find('#exemple');
+				if (!$table.length) {
+					throw new Error('Table export introuvable');
+				}
+				return $table;
+			});
+		}
+
+		// ✅ Update daterange before submit
+		$('#apply_filter').on('click', function(e) {
+			e.preventDefault();
+			submitFilters({ page: 1 });
+		});
+
+		$('#filter_per_page').on('change', function() {
+			submitFilters({ page: 1, per_page: $(this).val() });
+		});
+
+		$(document).on('click', '.js-goto-page', function(e) {
+			e.preventDefault();
+			if ($(this).parent().hasClass('disabled') || $(this).parent().hasClass('active')) return;
+			submitFilters({ page: $(this).data('page') });
 		});
 
 		function normalizeColor(c) {
@@ -425,6 +568,7 @@
 				var h = c.slice(1);
 				if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
 				if (h.length === 8) h = h.slice(0, 6); // RRGGBBAA → RRGGBB
+				if (!/^[0-9A-Fa-f]{6}$/.test(h)) return null;
 				return h.toUpperCase();
 			}
 			var m = c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
@@ -442,6 +586,28 @@
 			if (!hex) return true;
 			// skip default / stripe whites
 			return ['FFFFFF', 'F8F9FA', 'F2F2F2', 'FAFAFA', 'EEEEEE', 'F5F5F5', '00000000'].indexOf(hex) !== -1;
+		}
+
+		/** Strip chars that break Excel sharedStrings.xml */
+		function excelSafeText(v) {
+			return String(v == null ? '' : v)
+				.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+				.replace(/\uFEFF/g, '')
+				.replace(/📁/g, '')
+				.replace(/\u203A/g, '>') // ›
+				.replace(/\s+/g, ' ')
+				.trim();
+		}
+
+		function cellExportText(el) {
+			// Prefer visible text; for day headers keep "21 Ma" instead of "21Ma"
+			var html = el.innerHTML || '';
+			if (/<br\s*\/?>/i.test(html)) {
+				return excelSafeText(
+					$('<div>').html(html.replace(/<br\s*\/?>/gi, ' ')).text()
+				);
+			}
+			return excelSafeText($(el).text());
 		}
 
 		function getCellStyle(el) {
@@ -471,8 +637,8 @@
 				}
 			}
 
-			// Fallback: computed style (handles rgb())
-			if (isUselessBg(bg) || !fg) {
+			// Only use computed style for attached DOM (not AJAX fragment)
+			if (el.isConnected && (isUselessBg(bg) || !fg)) {
 				var cs = window.getComputedStyle(el);
 				if (isUselessBg(bg)) {
 					var cbg = normalizeColor(cs.backgroundColor);
@@ -490,6 +656,7 @@
 		}
 
 		function applyExcelStyle(cell, st) {
+			st = st || {};
 			cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
 			cell.border = {
 				top: { style: 'thin', color: { argb: 'FFB0B0B0' } },
@@ -497,7 +664,7 @@
 				bottom: { style: 'thin', color: { argb: 'FFB0B0B0' } },
 				right: { style: 'thin', color: { argb: 'FFB0B0B0' } }
 			};
-			if (st.bg) {
+			if (st.bg && /^[0-9A-F]{6}$/.test(st.bg)) {
 				cell.fill = {
 					type: 'pattern',
 					pattern: 'solid',
@@ -505,12 +672,14 @@
 				};
 			}
 			var font = { name: 'Calibri', size: 10 };
-			if (st.fg) font.color = { argb: 'FF' + st.fg };
+			if (st.fg && /^[0-9A-F]{6}$/.test(st.fg)) {
+				font.color = { argb: 'FF' + st.fg };
+			}
 			if (st.bold) font.bold = true;
 			cell.font = font;
 		}
 
-		// ✅ Export Excel with same colors as the rapport
+		// ✅ Export Excel with same colors as the rapport (full data via AJAX — no page reload)
 		$('#btn_export_excel').on('click', async function() {
 			if (typeof ExcelJS === 'undefined') {
 				alert('ExcelJS non chargé. Rechargez la page.');
@@ -521,15 +690,43 @@
 			$btn.prop('disabled', true).text('⏳ Export...');
 
 			try {
+				var $table = await loadFullTable();
+				// Attach briefly so layout/text reads are stable, then detach
+				var $host = $('<div style="position:absolute;left:-99999px;top:0;width:1px;height:1px;overflow:hidden;"></div>').appendTo('body');
+				$host.append($table);
+
 				var workbook = new ExcelJS.Workbook();
 				var worksheet = workbook.addWorksheet('Rapport');
-				var $table = $('#exemple');
+				var title = <?php echo json_encode($title); ?>;
+
+				// Logo + title row
+				worksheet.addRow([]);
+				worksheet.getRow(1).height = 45;
+				try {
+					var logoBuf = await loadLogoBytes();
+					var logoId = workbook.addImage({
+						base64: arrayBufferToBase64(logoBuf),
+						extension: 'png'
+					});
+					worksheet.addImage(logoId, {
+						tl: { col: 0, row: 0 },
+						ext: { width: 120, height: 50 }
+					});
+				} catch (logoErr) {
+					console.warn('Logo Excel:', logoErr);
+				}
+				worksheet.mergeCells(1, 3, 1, 8);
+				var titleCell = worksheet.getCell(1, 3);
+				titleCell.value = title;
+				titleCell.font = { name: 'Calibri', size: 14, bold: true };
+				titleCell.alignment = { vertical: 'middle', horizontal: 'left' };
+				worksheet.addRow([]);
 
 				// Header
 				var headerData = [];
 				var headerStyles = [];
 				$table.find('thead tr').first().find('th').each(function() {
-					headerData.push($(this).text().replace(/\s+/g, ' ').trim());
+					headerData.push(cellExportText(this));
 					headerStyles.push(getCellStyle(this));
 				});
 				var headerRow = worksheet.addRow(headerData);
@@ -547,16 +744,20 @@
 					var rowData = [];
 					var styles = [];
 					$(this).children('td').each(function() {
-						rowData.push($(this).text().replace(/\s+/g, ' ').trim());
+						rowData.push(cellExportText(this));
 						styles.push(getCellStyle(this));
 					});
 					if (!rowData.length) return;
 
 					var excelRow = worksheet.addRow(rowData);
 					excelRow.eachCell(function(cell, col) {
+						// Force plain string (avoids sharedStrings property corruption)
+						cell.value = String(rowData[col - 1] == null ? '' : rowData[col - 1]);
 						applyExcelStyle(cell, styles[col - 1] || {});
 					});
 				});
+
+				$host.remove();
 
 				// Column widths
 				worksheet.columns.forEach(function(col, i) {
@@ -565,7 +766,6 @@
 				if (worksheet.getColumn(1)) worksheet.getColumn(1).width = 22;
 				if (worksheet.getColumn(4)) worksheet.getColumn(4).width = 14;
 
-				var title = <?php echo json_encode($title); ?>;
 				var buffer = await workbook.xlsx.writeBuffer();
 				var blob = new Blob([buffer], {
 					type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -588,7 +788,7 @@
 			}
 		});
 
-		// ✅ Export PDF landscape with colors (jsPDF + autoTable — no html2canvas)
+		// ✅ Export PDF landscape with colors (full data via AJAX — no page reload)
 		$('#btn_export_pdf').on('click', function() {
 			if (typeof window.jspdf === 'undefined' || typeof window.jspdf.jsPDF === 'undefined') {
 				alert('Librairie PDF non chargée. Rechargez la page.');
@@ -598,10 +798,11 @@
 			var $btn = $(this);
 			$btn.prop('disabled', true).text('⏳ PDF...');
 
-			// Let UI update before heavy work
-			setTimeout(function() {
+			Promise.all([loadFullTable(), loadLogoBytes().catch(function() { return null; })]).then(function(results) {
+				var $table = results[0];
+				var logoBuf = results[1];
 				try {
-					var table = document.getElementById('exemple');
+					var table = $table.get(0);
 					if (!table) {
 						alert('Table introuvable.');
 						return;
@@ -648,8 +849,8 @@
 
 					var head = [];
 					var headStyles = [];
-					$(table).find('thead tr').first().find('th').each(function() {
-						head.push($(this).text().replace(/\s+/g, ' ').trim());
+					$table.find('thead tr').first().find('th').each(function() {
+						head.push(cellExportText(this));
 						var st = getStyleFast(this);
 						if (!st.bg) st.bg = '343A40';
 						if (!st.fg) st.fg = 'FFFFFF';
@@ -659,11 +860,11 @@
 
 					var body = [];
 					var bodyStyles = [];
-					$(table).find('tbody tr').each(function() {
+					$table.find('tbody tr').each(function() {
 						var row = [];
 						var styles = [];
 						$(this).children('td').each(function() {
-							row.push($(this).text().replace(/\s+/g, ' ').trim());
+							row.push(cellExportText(this));
 							styles.push(getStyleFast(this));
 						});
 						if (row.length) {
@@ -685,13 +886,21 @@
 						format: 'a3'
 					});
 
-					pdf.setFontSize(11);
-					pdf.text(title, 8, 10);
+					var tableStartY = 14;
+					if (logoBuf) {
+						pdf.addImage('data:image/png;base64,' + arrayBufferToBase64(logoBuf), 'PNG', 8, 4, 28, 12);
+						pdf.setFontSize(11);
+						pdf.text(title, 40, 12);
+						tableStartY = 20;
+					} else {
+						pdf.setFontSize(11);
+						pdf.text(title, 8, 10);
+					}
 
 					pdf.autoTable({
 						head: [head],
 						body: body,
-						startY: 14,
+						startY: tableStartY,
 						theme: 'grid',
 						styles: {
 							fontSize: 5,
@@ -709,7 +918,7 @@
 							textColor: [255, 255, 255],
 							fontStyle: 'bold'
 						},
-						margin: { top: 14, left: 5, right: 5, bottom: 8 },
+						margin: { top: tableStartY, left: 5, right: 5, bottom: 8 },
 						tableWidth: 'auto',
 						didParseCell: function(data) {
 							if (data.section === 'head') {
@@ -748,8 +957,13 @@
 				} finally {
 					$btn.prop('disabled', false).text('📄 Export PDF');
 				}
-			}, 50);
+			}).catch(function(err) {
+				console.error(err);
+				alert('Erreur export PDF: ' + (err.message || err));
+				$btn.prop('disabled', false).text('📄 Export PDF');
+			});
 		});
 
 	});
 </script>
+<?php endif; /* !$export_fragment scripts */ ?>

@@ -561,7 +561,14 @@ if (isset($user["datauser"]["etat"])) {
                     ?>
                             <tr>
                                 <td>
-                                    <a href="#modalDate" class="date_change" data-toggle="modal" data-target="#modalDate"><?php echo $date; ?></a>
+                                    <a href="#modalDate" class="date_change" data-toggle="modal" data-target="#modalDate" data-date="<?php echo h($date); ?>"><?php
+                                        $joursFr = [
+                                            'Monday' => 'Lundi', 'Tuesday' => 'Mardi', 'Wednesday' => 'Mercredi',
+                                            'Thursday' => 'Jeudi', 'Friday' => 'Vendredi', 'Saturday' => 'Samedi', 'Sunday' => 'Dimanche'
+                                        ];
+                                        $jourEn = date('l', strtotime($date));
+                                        echo h($date . ' ' . (isset($joursFr[$jourEn]) ? $joursFr[$jourEn] : $jourEn));
+                                    ?></a>
                                 </td>
                                 <td><?php if (isset($planing['type'])) echo $planing['type']; ?>&nbsp;</td>
                                 <td><?php echo $planing['planing_in']; ?>&nbsp;</td>
@@ -793,7 +800,7 @@ echo $this->Html->script('apex_dashboard');
 
 <script type="text/javascript">
     $(".date_change").click(function(event) {
-        var ahref = event.target.textContent
+        var ahref = $(this).data('date') || $.trim($(this).text()).split(' ')[0];
         $("#datetimepicker").val(ahref + " " + "00:00:00")
         console.log(ahref);
     });
