@@ -402,13 +402,16 @@ echo $this->Form->input('loyer', ['options' => $ouiNon, 'empty' => '-- Choisir -
       if (!societeId) return;
 
       $.ajax({
-        url: '/chantiers/getBysSociete/' + societeId,
+        url: '<?= $this->Html->url(['controller' => 'chantiers', 'action' => 'getBysSociete']); ?>/' + societeId,
         type: 'GET',
         dataType: 'json',
         success: function(data) {
           $.each(data, function(id, nom) {
             chantierSelect.append('<option value="' + id + '">' + nom + '</option>');
           });
+        },
+        error: function() {
+          chantierSelect.empty().append('<option value="">-- Choisir un chantier --</option>');
         }
       });
     });

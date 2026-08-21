@@ -196,7 +196,7 @@
 
                 echo $this->Form->input('chantier_id', [
                   'label' => 'Chantier',
-                  'options' => [],
+                  'options' => !empty($chantiers) ? $chantiers : [],
                   'empty' => '-- Choisir un chantier --',
                   'class' => 'form-control',
                   'id' => 'UserChantierId',
@@ -372,7 +372,7 @@
       $chantier.empty().append('<option value="">-- Chargement... --</option>');
 
       $.ajax({
-        url: '/chantiers/getBysSociete/' + societe_id,
+        url: '<?= $this->Html->url(['controller' => 'chantiers', 'action' => 'getBysSociete']); ?>/' + societe_id,
         type: 'GET',
         dataType: 'json',
         success: function(data) {
@@ -381,6 +381,9 @@
             var selected = (selected_chantier_id && selected_chantier_id == id) ? 'selected' : '';
             $chantier.append('<option value="' + id + '" ' + selected + '>' + nom + '</option>');
           });
+        },
+        error: function() {
+          $chantier.empty().append('<option value="">-- Choisir un chantier --</option>');
         }
       });
     }
